@@ -410,7 +410,100 @@ const P7=[
 const H5=["빈칸 뒤 3 P.M.은 ‘시각’이에요. 시각·요일·월 앞에 쓰는 전치사는 각각 달라요.","문장이 이미 완전해요(send the report). 동사를 꾸미는 품사는?","‘월말까지 제출 완료’처럼 마감 기한을 나타내는 전치사를 찾으세요.","a ___ breakfast: 관사와 명사 사이는 형용사 자리. 뜻은 ‘무료의’.","빈칸 뒤가 절(주어+동사)인지 명사구인지 보세요. 명사구면 전치사.","the ___ of: 관사 뒤, 전치사 앞은 명사 자리.","선행사가 사람(Customers)이고 빈칸 뒤에 주어 없이 동사가 와요 → 주격 관계대명사.","has ___ expanded: 조동사와 p.p. 사이는 부사 자리.","if절 + 복수명사 questions. every·each는 단수명사와만 써요.","비교급 higher를 꾸미는 건 부사예요.","Neither를 보면 짝이 되는 상관접속사를 떠올리세요.","‘추후 공지가 있을 때까지’라는 관용 표현 ___ further notice.","years of ___ experience: 명사 앞은 형용사 자리.","전치사 for 뒤에서 목적어(the new interns)까지 가지려면 동명사.","‘참가자 전원을 수용하다’라는 뜻의 타동사를 찾으세요.","If 조건절에서는 미래 내용도 현재시제로 써요.","take ___ = 시행되다. 명사가 들어가는 관용 표현.","the most + ___ + 명사: 최상급 뒤 형용사 자리.","뒤에 명사(the renovation)만 있어요. 절이면 접속사, 명사면 전치사.","명사 hard work 앞에는 ‘~의’ 역할을 하는 대명사.","must be ___ by: be동사 + 빈칸 + by → 수동태.","___ on = ‘~에 따라’. -ing로 시작하는 관용 표현.","so ~ ___ 구문: ‘너무 ~해서 …하다’.","Our ___ customer service: 소유격과 명사구 사이는 형용사 자리.","현재완료(has worked) + 시작 시점(2019): 기간이 아니라 ‘~이후로’.","read the instructions(완전한 문장) 뒤에서 동사를 꾸미는 부사.","숫자 200 앞에서 ‘약, 대략’을 뜻하는 부사.","If you should need ~에서 If가 생략되면 조동사가 앞으로 나와요(도치).","주소가 잘못돼 ‘되돌려 보내져야’ 했다: 뜻으로 고르는 어휘 문제.","from home ___ in the office: 둘 중 하나를 고르는 등위접속사."];
 const H7=["목적 문제는 Subject 줄과 첫 문장에 답이 있어요.","From ~ through ~ 날짜를 세어 보세요 (월~수).","‘Show this flyer and get ~’ 문장을 찾으세요.","NOT 문제: 보기 4개를 지문에서 하나씩 지워 나가세요.","의도 파악: “Sure” 바로 앞 메시지가 무엇을 요청했는지 보세요.","Jina Han의 마지막 메시지 ‘five copies’는 무엇의 사본일까요?","July 1이 나오는 첫 문장을 보세요.","‘is required’ 문장을 찾으세요.","Unfortunately 뒤 문장이 핵심이에요. out of stock을 다른 말로 바꾸면?","refund가 나오는 마지막 문장을 보세요."];
 P5.forEach((x,i)=>{x[3]="";x[4]=H5[i]});P7.forEach((x,i)=>x[4]=H7[i]);
-const PART=[{n:"Part 5",d:"단문 빈칸 · 30문제",bank:P5,m:1},{n:"Part 7",d:"짧은 독해 · 10문제",bank:P7,m:2.5}];
+const P5B=[
+["The new manager is known for her ------- approach to solving problems.",["creative","creatively","creativity","create"],"명사 approach 앞 → 형용사 creative","관사와 명사 사이, 명사를 꾸미는 품사는?"],
+["Sales have increased ------- since the new advertising campaign began.",["steadily","steady","steadiness","steadied"],"동사 increased를 꾸미는 부사 → steadily","완전한 문장 뒤에서 동사를 꾸미는 자리예요."],
+["Please submit the ------- documents to the front desk by Friday.",["required","require","requiring","requirement"],"‘요구되는’ 서류 → 과거분사 required","서류가 요구하는 걸까요, 요구되는 걸까요?"],
+["The ------- of the new factory will create 300 jobs in the region.",["construction","construct","constructive","constructed"],"The ___ of: 관사 뒤 전치사 앞 = 명사","the와 of 사이는 어떤 품사 자리일까요?"],
+["Mr. Tanaka will be in Seoul ------- the end of next week.",["until","by","since","at"],"‘다음 주 말까지 계속 머문다’ → 상태 지속 until","계속 머무는 상태예요. 완료 기한과 구분하세요."],
+["The seminar will be held ------- the main conference hall.",["in","on","at","to"],"건물·공간 안 → in","홀 ‘안에서’ 열리는 행사예요."],
+["All visitors must sign in ------- entering the laboratory.",["before","during","until","while"],"‘들어가기 전에’ + 동명사 → before","입장하기 ‘전’인지 ‘동안’인지 생각해 보세요."],
+["The marketing report was prepared ------- Ms. Rivera and her team.",["by","with","for","from"],"수동태 행위자 → by","was prepared 뒤, 누가 했는지 나타내는 전치사."],
+["Employees who wish to attend the workshop should register -------.",["online","onto","onward","on"],"register online = 온라인으로 등록하다 (부사)","동사 뒤에서 방법을 나타내는 부사를 찾으세요."],
+["The company's profits were ------- lower this quarter than last quarter.",["much","very","many","more"],"비교급 강조는 much (very는 불가)","비교급 lower를 강조할 수 있는 말은?"],
+["Our customer service team is available 24 hours a day, seven days a -------.",["week","weekly","weeks","weekend"],"seven days a week = 일주일 내내","하루 24시간, 일주일 7일 표현이에요."],
+["The CEO asked that every department ------- its budget by March 1.",["submit","submits","submitted","submitting"],"ask that + 주어 + 동사원형 (당위의 should 생략)","요구·제안 동사 뒤 that절의 동사 형태는?"],
+["------- the project was difficult, the team finished it on time.",["Although","Despite","However","Because of"],"뒤에 절(주어+동사) → 접속사 Although","뒤에 주어와 동사가 있어요. 접속사가 필요해요."],
+["The printer on the third floor is not working, so please use ------- on the second floor.",["the one","it","them","those"],"앞의 printer를 가리키되 다른 것 → the one","같은 종류지만 ‘다른 그 프린터’를 가리키는 말."],
+["Ms. Lee has been working at the company ------- ten years.",["for","since","during","from"],"현재완료 + 기간(ten years) → for","ten years는 시점일까요, 기간일까요?"],
+["The new software is ------- easier to use than the previous version.",["far","very","so","too"],"비교급 강조 → far (much, even, still도 가능)","비교급 easier를 강조하는 말이에요."],
+["The board meeting has been ------- until next Tuesday.",["postponed","postponing","postpone","postponement"],"has been + p.p. → 수동 완료 postponed","회의가 미뤄‘진’ 상태예요. 수동태!"],
+["Please make sure that the conference room is cleaned ------- each meeting.",["after","since","until","between"],"‘매 회의 후에’ → after","회의가 끝난 다음에 청소해요."],
+["Mr. Ahmed is ------- for organizing the annual company picnic.",["responsible","responsibility","responsibly","response"],"be responsible for = ~을 책임지다","be동사 뒤 형용사 + for 덩어리 표현."],
+["The museum is open every day ------- Mondays.",["except","besides","without","unless"],"‘월요일을 제외하고’ → except","매일 열지만 월요일만 ‘빼고’."],
+["The staff were ------- informed about the changes to the schedule.",["promptly","prompt","promptness","prompted"],"be + ___ + p.p.: 부사 자리 → promptly","were와 informed 사이는 어떤 품사 자리?"],
+["Customers can return any item ------- 30 days of purchase.",["within","inside","among","between"],"within + 기간 = ~이내에","‘구매 후 30일 이내’를 나타내는 전치사."],
+["Neither the manager ------- her assistant was available to answer questions.",["nor","or","and","but"],"neither A nor B","Neither의 짝꿍을 떠올리세요."],
+["The training program is designed for employees ------- have less than one year of experience.",["who","which","whose","whom"],"사람 선행사 + 동사 have → 주격 who","선행사가 사람이고 뒤에 바로 동사가 와요."],
+["This is the office ------- the company was founded in 1985.",["where","which","what","who"],"장소 선행사 + 완전한 절 → 관계부사 where","뒤 문장이 완전해요. 장소를 나타내는 관계사는?"],
+["The hotel guests ------- rooms face the ocean will receive a complimentary breakfast.",["whose","who","which","whom"],"guests의 rooms → 소유격 관계대명사 whose","빈칸 뒤 명사(rooms)가 누구의 것인지 생각하세요."],
+["By the time the client arrived, the presentation ------- already started.",["had","has","was","have"],"By the time + 과거 → 과거완료 had p.p.","손님이 도착한 과거보다 더 앞선 일이에요."],
+["The new branch ------- next month, according to the press release.",["will open","opened","has opened","had opened"],"next month → 미래 will","미래 시점 표현을 찾으세요."],
+["If you have any questions, please do not hesitate ------- us.",["to contact","contacting","contact","contacted"],"hesitate to 동사원형","hesitate 뒤에 오는 형태는 to부정사예요."],
+["The manager suggested ------- the meeting to Thursday.",["moving","to move","move","moved"],"suggest + 동명사","suggest 뒤에는 to부정사가 아니라…?"],
+["We look forward to ------- you at the opening ceremony.",["seeing","see","seen","be seeing"],"look forward to + 동명사 (to는 전치사)","여기서 to는 전치사예요. 뒤에 명사·동명사!"],
+["The proposal was rejected because it was too ------- to implement.",["expensive","expense","expensively","expend"],"too + 형용사 + to부정사","too 뒤에 오는 품사는?"],
+["Ms. Kim is one of the most ------- engineers in the department.",["experienced","experiencing","experience","experiences"],"‘경험 많은’ 사람 → experienced","사람이 경험‘된’ 상태 → 과거분사형 형용사."],
+["The results of the survey were ------- surprising.",["quite","quiet","quit","quietly"],"형용사 surprising을 꾸미는 부사 quite","철자가 비슷한 단어들! ‘꽤’라는 뜻의 부사는?"],
+["The shipment will arrive ------- two and three business days.",["between","among","within","from"],"between A and B","and로 두 숫자를 잇는 전치사는?"],
+["The director praised the team for its ------- work on the project.",["outstanding","outstand","outstandingly","outstood"],"소유격 its + 형용사 + 명사 work","its와 work 사이는 형용사 자리."],
+["Applications must be submitted ------- the deadline of May 31.",["before","until","while","since"],"마감 전에 → before","마감일 ‘전’에 제출해야 해요."],
+["The company plans to ------- its product line next year.",["expand","expansion","expansive","expanding"],"to부정사 → 동사원형 expand","to 뒤에는 동사원형이 와요."],
+["Due to heavy traffic, the bus arrived 20 minutes -------.",["late","lately","lateness","latest"],"늦게 도착 → 부사 late (lately = 최근에)","lately는 ‘최근에’라는 뜻이에요. 함정 주의!"],
+["Every employee ------- required to complete the safety training.",["is","are","be","being"],"Every + 단수명사 → 단수동사 is","Every 뒤는 단수 취급이에요."],
+["The number of applicants ------- increased significantly this year.",["has","have","are","were"],"The number of ~ → 단수 취급 has","‘~의 수’는 단수예요. a number of와 구분!"],
+["A number of employees ------- requested flexible working hours.",["have","has","is","was"],"A number of + 복수명사 → 복수동사 have","‘많은 ~’라는 뜻이라 복수 취급이에요."],
+["Please keep your receipt ------- you need to exchange the item.",["in case","so that","as if","even though"],"in case = ~할 경우에 대비해","교환할 ‘경우를 대비해’ 영수증을 보관해요."],
+["The report must be completed ------- the end of the day.",["by","until","on","at"],"완료 기한 → by","하루가 끝날 때‘까지 완료’해야 해요."],
+["Ms. Garcia will ------- the training session in place of Mr. Brown.",["lead","leader","leadership","leading"],"조동사 will + 동사원형","will 뒤에 오는 형태는?"],
+["The restaurant is popular ------- its affordable prices and friendly staff.",["for","with","to","about"],"be popular for ~ = ~로 인기 있다(이유)","인기 있는 ‘이유’를 나타내는 전치사."],
+["The new policy applies ------- all full-time employees.",["to","for","with","at"],"apply to = ~에 적용되다","정책이 ~에게 ‘적용된다’는 동사 짝꿍 전치사."],
+["The files are stored ------- so that only managers can access them.",["securely","secure","security","secured"],"동사 stored를 꾸미는 부사 → securely","are stored 뒤 동사를 꾸미는 품사."],
+["We need to hire more staff ------- we can meet the increased demand.",["so that","because","although","unless"],"목적: ~하기 위해 → so that","수요를 맞추기 ‘위해’ 채용해요."],
+["Mr. Park has ------- returned from his business trip to Singapore.",["just","yet","still","ever"],"현재완료 긍정문 ‘방금’ → just","‘방금’ 돌아왔다는 뜻이 되려면?"],
+["The client has not ------- signed the contract.",["yet","already","still","just"],"부정문 현재완료 ‘아직’ → yet","부정문에서 ‘아직’은?"],
+["The packages were delivered to the wrong address, ------- caused a delay.",["which","that","what","who"],"앞 절 전체를 받는 계속적 용법 → , which","콤마 뒤에서 앞 문장 전체를 받는 관계대명사."],
+["------- of the two candidates has the required qualifications.",["Neither","None","Nobody","No"],"둘 중 어느 쪽도 아님 → Neither (단수동사 has)","‘두’ 후보자 중 어느 쪽도 아닐 때 쓰는 말."],
+["The company offers ------- discounts to customers who pay in cash.",["special","specially","specialize","specialty"],"명사 discounts 앞 → 형용사 special","명사 앞 수식어 자리예요."],
+["The meeting was so long that ------- of the participants left early.",["some","any","every","much"],"긍정문 + of the 복수명사 → some","긍정문에서 ‘일부’를 나타내는 말."],
+["Please read the contract ------- before you sign it.",["thoroughly","thorough","thoroughness","through"],"동사 read를 꾸미는 부사 thoroughly","철저하게 읽어라 → 동사를 꾸미는 품사."],
+["The factory has been operating at full ------- since January.",["capacity","capable","capably","capability"],"at full capacity = 완전 가동 중","전치사 at full 뒤 명사 자리 + 관용 표현."],
+["Each participant will receive a certificate ------- completion of the course.",["upon","onto","over","into"],"upon completion = 수료 시에","‘~하자마자, ~할 때’라는 뜻의 전치사."],
+["The marketing team ------- a new strategy at next week's meeting.",["will present","presented","has presented","presenting"],"next week → 미래","미래 시점이 보이나요?"],
+["Mr. Chen was ------- to the position of vice president last month.",["promoted","promoting","promote","promotion"],"be promoted to = ~로 승진하다 (수동)","승진은 ‘시켜지는’ 것이에요. 수동태."],
+["The library offers free Wi-Fi ------- to all visitors.",["access","accessible","accessing","accessibly"],"동사 offers의 목적어 → 명사 access","free Wi-Fi ___ : 명사 자리 (Wi-Fi 접속)."],
+["The new design is ------- different from the original one.",["completely","complete","completion","completes"],"형용사 different를 꾸미는 부사","형용사 앞에서 꾸며주는 품사는?"],
+["Tickets for the concert sold out ------- two hours.",["in","on","at","by"],"in + 시간 = ~만에","두 시간 ‘만에’ 매진됐어요."],
+["The team leader asked everyone to arrive ------- 8:30 A.M. tomorrow.",["by","until","for","during"],"‘8시 30분까지 도착 완료’ → by","도착이라는 동작을 그 시각까지 끝내야 해요."],
+["Ms. Novak's presentation was the ------- of all the presentations.",["best","better","good","well"],"the ___ of all → 최상급 best","‘모두 중에 가장’ → 최상급."],
+["------- you finish the report, please send it to me.",["Once","Since","Unless","Whether"],"Once = ~하자마자, 일단 ~하면","보고서를 ‘다 끝내면’ 보내 달라는 뜻."],
+["The cafeteria will be closed ------- renovations are being made.",["while","during","for","despite"],"뒤에 절(주어+동사) → 접속사 while","renovations are being made는 절이에요."],
+["Interested candidates should send their résumés ------- e-mail.",["by","with","on","through"],"by e-mail = 이메일로 (수단)","교통·통신 수단 앞 전치사 by."],
+["The quarterly report ------- to all shareholders next Monday.",["will be sent","sent","will send","sending"],"보고서는 보내‘지는’ 것 + next Monday → 미래 수동태 will be sent","주어가 보고서예요. 보내는 걸까요, 보내지는 걸까요?"],
+["The conference attracted ------- 500 attendees from 20 countries.",["over","upon","onto","across"],"숫자 앞 ‘~이상’ → over","숫자 앞에서 ‘넘게’라는 뜻."]
+];
+const PSB={
+f:"NOTICE: Parking Lot Repaving\nThe north parking lot will be repaved on Saturday, June 8. Employees who usually park there should use the south lot on that day. The north lot will reopen on Monday, June 10. Thank you for your cooperation.",
+g:"Hi Daniel,\nThanks for sending the draft of the brochure. The layout looks great, but could you change the photo on page 2? It's a little dark. Also, please add our new phone number. I'd like to send it to the printer by Thursday.\nBest, Mina",
+h:"Sunrise Fitness — Spring Special\nJoin before April 30 and get your first month free! Members enjoy unlimited group classes and a free personal training session. Visit the front desk or sign up on our website.",
+i:"Kevin Ross [2:05 P.M.]: Is the 3 o'clock training still happening in Room B?\nAmy Cho [2:07 P.M.]: It was moved to Room D. Room B's projector is broken.\nKevin Ross [2:08 P.M.]: Got it. I'll let my team know.",
+j:"Tech Corner Electronics is pleased to announce the opening of our second store, located at 45 Harbor Street. To celebrate, all laptops will be 15% off during the first week. Store hours are 10 A.M. to 8 P.M., Monday through Saturday."
+};
+const P7B=[
+["f","Why was the notice written?",["To announce a temporary parking change","To introduce a new parking fee","To hire parking staff","To close a building"],"repaved(재포장) 때문에 그날 남쪽 주차장을 쓰라는 안내예요.","첫 문장과 ‘should use’ 문장을 보세요."],
+["f","When will the north lot be available again?",["On June 10","On June 8","On June 9","On June 30"],"will reopen on Monday, June 10","‘reopen’이 나오는 문장을 찾으세요."],
+["g","What does Mina ask Daniel to do?",["Replace a photo","Print the brochure","Call the printer","Change the layout"],"change the photo on page 2 → Replace a photo로 바꿔 말함","could you ~? 요청 문장을 보세요."],
+["g","What is suggested about the brochure?",["It will be sent to the printer soon.","It has already been printed.","It has no photos.","It is too long."],"I'd like to send it to the printer by Thursday.","마지막 문장의 일정이 단서예요."],
+["h","What is offered to people who join before April 30?",["A free month","A discount on classes","A free T-shirt","A yearly pass"],"first month free","April 30이 나오는 문장을 보세요."],
+["h","How can people sign up?",["Online or at the front desk","Only by phone","Only by e-mail","At a partner store"],"Visit the front desk or sign up on our website","마지막 문장에 방법이 두 가지 나와요."],
+["i","Where will the training take place?",["In Room D","In Room B","In the lobby","Online"],"It was moved to Room D.","‘moved’가 들어간 문장을 보세요."],
+["i","At 2:08 P.M., what does Mr. Ross mean when he writes, \"Got it\"?",["He understands the change.","He found the projector.","He booked a room.","He will be late."],"방이 바뀌었다는 말을 이해했다는 뜻이에요.","바로 앞 메시지 내용을 확인하세요."],
+["j","What is being announced?",["A new store opening","A product recall","A change in store hours","A job opening"],"opening of our second store","첫 문장이 목적이에요."],
+["j","What will customers receive during the first week?",["A discount on laptops","A free gift","Free delivery","Extended hours"],"all laptops will be 15% off","‘first week’가 나오는 문장을 보세요."]
+].map(([k,q,o,e,h])=>[q,o,e,PSB[k],h]);
+P5B.forEach(x=>P5.push([x[0],x[1],x[2],"",x[3]]));P7B.forEach(x=>P7.push(x));
+
+const PART=[{n:"Part 5",d:`단문 빈칸 · ${P5.length}문제`,bank:P5,m:1},{n:"Part 7",d:`짧은 독해 · ${P7.length}문제`,bank:P7,m:2.5}];
 const LV=[{n:"입문",s:30},{n:"보통",s:20},{n:"고수",s:13},{n:"만점",s:8}];
 const BANDS=[{n:"RC 300점 미만",max:295,s:25},{n:"RC 300~370점",max:370,s:18},{n:"RC 375~425점",max:425,s:13},{n:"RC 430점 이상",max:495,s:9}];
 const COLORS=["#3182f6","#f59e0b","#8b5cf6","#ef4f8b","#14b8a6","#64748b"];
