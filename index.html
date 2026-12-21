@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC 레이스 · 토익 RC 시간단축 연습</title>
+<meta name="description" content="토익 RC Part 5·7 문제를 빠르게 풀며 친구와 대결하는 무료 스피드 레이스. 문항당 시간, 문법 힌트, 대결 코드.">
+<meta property="og:title" content="RC 레이스 · 토익 RC 시간단축 연습">
+<meta property="og:description" content="한 문제 5초, 친구랑 코드 하나로 대결. 무료 토익 RC 스피드 레이스">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3182f6">
+<meta name="claude:search" content="토익 RC 문제를 빠르고 정확하게 풀며 다른 사람이나 페이스메이커와 경주하는 모바일 앱 스타일 퀴즈 게임입니다. 혼자 하기에서는 난이도별 목표 시간으로 달리는 페이스메이커와, 같이 하기에서는 토익 점수를 입력해 비슷한 점수대 사람들과 실시간으로 겨룹니다. Part 5 빈칸과 Part 7 독해 문제, 문항당 평균 시간, 틀린 문제 해설을 보여줍니다. 흰 카드와 파란 포인트의 깔끔한 금융 앱 같은 화면입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#0f1013);--card:light-dark(#fff,#1b1c21);--ink:light-dark(#191f28,#f2f3f5);--sub:light-dark(#6b7684,#9ea4ad);--line:light-dark(#e5e8eb,#2c2e35);--soft:light-dark(#f2f4f6,#24262d);--blue:#3182f6;--blue2:light-dark(#e8f3ff,#1b2b45);--red:#f04452;--red2:light-dark(#ffeef0,#3a1d22);--ok:#14a86b;--ok2:light-dark(#e6f8f0,#16302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;padding:12px 16px 40px;min-height:100vh}
+.card{background:var(--card);border-radius:22px;padding:20px}
+.cta{width:100%;min-height:56px;border-radius:16px;background:var(--blue);color:#fff;font-size:17px;font-weight:700}
+.cta:disabled{opacity:.4;cursor:default}
+.ghost{width:100%;min-height:52px;border-radius:16px;background:var(--soft);font-size:16px;font-weight:600}
+.sub{color:var(--sub)}
+[hidden]{display:none!important}
+.en{font-family:Inter,"Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.005em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;height:48px;margin-bottom:8px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo b{color:var(--blue)}
+.back{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-left:-10px}
+.back svg{width:24px;height:24px}
+.chip{font-size:13px;font-weight:600;color:var(--sub);background:var(--card);padding:6px 12px;border-radius:999px}
+</style>
+<div class="top">
+  <button class="back" id="back" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="logo" id="logo"><b>RC</b> 레이스</div>
+  <span class="chip" id="topchip">Part 5 · 7</span>
+</div>
+
+<!-- HOME -->
+<style>
+.hero{padding:12px 4px 22px}
+.hero h1{font-size:clamp(28px,7.5vw,34px);line-height:1.25;font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{margin-top:10px;font-size:16px}
+.mode{display:grid;gap:12px}
+.mode button{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border-radius:22px;padding:20px;transition:transform .12s}
+.mode button:active{transform:scale(.98)}
+.ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--blue2);color:var(--blue)}
+.ic svg{width:28px;height:28px}
+.mode b{display:block;font-size:18px;font-weight:700}
+.mode span{font-size:14px;color:var(--sub)}
+.mode i{margin-left:auto;color:var(--sub);font-style:normal;font-size:22px}
+.mystats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mystats div{background:var(--card);border-radius:18px;padding:14px}
+.mystats small{display:block;font-size:13px;color:var(--sub)}
+.mystats b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.fact{margin-top:12px;font-size:14px;line-height:1.6}
+.fact b{color:var(--blue)}
+.note{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
+</style>
+<section id="v-home">
+  <div class="hero">
+    <h1>토익 RC,<br><em>시간 안에</em> 끝내는 연습</h1>
+    <p class="sub">맞히면 앞으로, 틀리면 1초 정지. 막히면 문법 힌트. 누가 먼저 10문제를 끝낼까요?</p>
+  </div>
+  <div class="mode">
+    <button id="goSolo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span><b>혼자 하기</b><span>난이도별 페이스메이커와 경주</span></span><i>›</i></button>
+    <button id="goChal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h11l-1.5 4L15 12H4"/></svg></span><span><b>친구랑 대결</b><span>방 만들고 코드만 보내면 끝</span></span><i>›</i></button>
+    <button id="goMulti" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M13.5 15c.9-.4 1.9-.6 3-.6 2.5 0 4.6 1.5 5.3 4.6"/></svg></span><span><b>점수대 매칭</b><span>RC 점수가 비슷한 사람과 실시간 대결</span></span><i>›</i></button>
+    <button id="goRank" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></span><span><b>전체 랭킹</b><span>닉네임으로 내 페이스 순위 확인</span></span><i>›</i></button>
+  </div>
+  <div class="mystats">
+    <div><small>최고 페이스</small><b id="sBest">–</b></div>
+    <div><small>푼 문제</small><b id="sCount">0</b></div>
+    <div><small>정답률</small><b id="sAcc">–</b></div>
+  </div>
+  <div class="card fact">실제 RC는 <b>75분에 100문항</b>이에요. Part 5를 문항당 <b>20초 안쪽</b>으로 끝내야 Part 7 독해에 시간이 남아요.</div>
+  <p class="note">문제는 토익 형식으로 새로 만든 연습 문제예요.</p>
+  <div class="foot"><button id="ver" aria-label="버전"></button><button id="goFb">피드백 보내기</button></div>
+</section>
+
+<style>
+.foot{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--sub)}
+.foot button{min-height:44px;padding:0 10px;font-size:13px;font-weight:600;color:var(--blue)}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);font-weight:600;font-size:15px;border:2px solid transparent}
+.cats button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--blue2)}
+textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;line-height:1.6;resize:vertical}
+.fbmsg{margin-top:10px;font-size:14px;font-weight:600;color:var(--blue);min-height:20px;text-align:center}
+.fbi{padding:14px 12px;border-top:1px solid var(--line)}
+.fbi:first-child{border-top:0}
+.fbi div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.fbi b{color:var(--blue)}
+.fbi span{color:var(--sub)}
+.fbi p{margin-top:6px;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<section id="v-fb" class="setup" hidden>
+  <h2>피드백 보내기</h2>
+  <p class="sub" style="margin:-8px 4px 16px;font-size:15px">불편한 점, 틀린 문제, 원하는 기능 뭐든 좋아요. 관리자만 볼 수 있어요.</p>
+  <div class="field"><p>종류</p><div class="cats" id="fbCats"></div></div>
+  <div class="field"><label for="fbText">내용</label><textarea class="inp" id="fbText" maxlength="500" placeholder="예: Part 6 문제도 넣어 주세요"></textarea></div>
+  <div class="bottom"><button class="cta" id="fbSend">보내기</button><p class="fbmsg" id="fbMsg" aria-live="polite"></p></div>
+</section>
+
+<style>
+.steps{display:grid;gap:10px;margin-bottom:20px}
+.steps div{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:14px 16px;font-size:15px}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-size:14px}
+.codeinp{text-align:center;font-size:24px;font-weight:800;letter-spacing:.08em}
+.chal{text-align:center}
+.chal .code{font-size:30px;font-weight:800;letter-spacing:.06em;color:var(--blue);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.chal .cta{margin-top:12px}
+.err{color:var(--red);font-size:14px;font-weight:600;min-height:20px;margin-top:8px;text-align:center}
+</style>
+<section id="v-chal" class="setup" hidden>
+  <h2>친구랑 대결</h2>
+  <div class="field"><label for="cNick">닉네임</label><input class="inp" id="cNick" maxlength="10" placeholder="예: 토익정복" autocomplete="off"></div>
+  <div class="field"><p>파트</p><div class="seg" id="cPart"></div></div>
+  <button class="cta" id="roomMake">방 만들기</button>
+  <p class="band" style="text-align:center;margin:10px 0 22px">방을 만들면 코드가 생겨요. 카톡으로 코드만 보내면 끝!</p>
+  <div class="field"><label for="chalIn">친구에게 받은 코드로 입장</label><div class="nickrow"><input class="inp codeinp" id="chalIn" inputmode="numeric" maxlength="12" placeholder="코드 입력" autocomplete="off"><button id="chalGo">입장</button></div><p class="err" id="chalErr" aria-live="polite"></p></div>
+</section>
+
+<section id="v-lock" class="setup" hidden>
+  <h2>관리자</h2>
+  <div class="field"><label for="pw">비밀번호</label><input class="inp" id="pw" type="password" autocomplete="current-password"><p class="err" id="pwErr" aria-live="polite"></p></div>
+  <div class="bottom"><button class="cta" id="pwGo">들어가기</button></div>
+</section>
+
+<section id="v-admin" class="setup" hidden>
+  <h2>받은 피드백</h2>
+  <p class="sub" style="margin:-8px 4px 14px;font-size:15px" id="adCount"></p>
+  <div class="lb" id="adList"></div>
+</section>
+
+<!-- SETUP (solo + multi) -->
+<style>
+.setup h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:4px 4px 16px}
+.field{margin-bottom:20px}
+.field>label,.field>p{display:block;font-size:14px;font-weight:600;color:var(--sub);margin:0 0 8px 4px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{background:var(--card);border-radius:16px;padding:14px;text-align:left;border:2px solid transparent;min-height:56px}
+.seg button b{display:block;font-weight:700}
+.seg button span{font-size:13px;color:var(--sub)}
+.seg button[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
+.seg button[aria-pressed=true] b{color:var(--blue)}
+.inp{width:100%;min-height:56px;border-radius:16px;border:2px solid transparent;background:var(--card);padding:0 16px;font-size:18px;font-weight:600}
+.inp:focus{border-color:var(--blue);outline:0}
+.band{margin-top:8px;font-size:14px;color:var(--sub);padding-left:4px}
+.band b{color:var(--blue)}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--sub);padding-left:4px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--blue)}
+.bottom{position:sticky;bottom:0;padding:12px 0 8px;background:linear-gradient(transparent,var(--bg) 30%)}
+</style>
+<section id="v-solo" class="setup" hidden>
+  <h2>혼자 하기</h2>
+  <div class="field"><p>파트</p><div class="seg" id="soloPart"></div></div>
+  <div class="field"><p>난이도 · 페이스메이커 목표 시간</p><div class="seg four" id="soloLv"></div></div>
+  <div class="bottom"><button class="cta" id="soloStart">출발하기</button></div>
+</section>
+
+<section id="v-multi" class="setup" hidden>
+  <h2>같이 하기</h2>
+  <div class="tabs" id="mTabs" hidden><button data-i="0" aria-pressed="true">점수대 매칭</button><button data-i="1" aria-pressed="false">친구와 방 코드</button></div>
+  <div class="field"><label for="nick">닉네임</label><input class="inp" id="nick" maxlength="10" placeholder="예: 토익정복" autocomplete="off"></div>
+  <div id="mMatch">
+  <div class="field"><label for="score">내 토익 RC 점수 (5~495)</label><input class="inp" id="score" type="number" inputmode="numeric" min="5" max="495" step="5" placeholder="예: 380">
+    <label class="check"><input type="checkbox" id="noScore">아직 RC 점수가 없어요 (300점 미만 그룹으로)</label>
+    <p class="band" id="bandTxt">점수를 입력하면 비슷한 점수대와 매칭돼요.</p></div>
+  </div>
+  <div class="field"><p>파트</p><div class="seg" id="multiPart"></div></div>
+  <div id="mCode" hidden>
+    <div class="field"><p>친구가 만든 방에 들어가기</p><div class="nickrow"><input class="inp" id="codeIn" inputmode="numeric" maxlength="4" placeholder="코드 4자리" autocomplete="off"><button id="codeJoin">입장</button></div></div>
+    <p class="band">방을 만들면 4자리 코드가 생겨요. 카톡으로 코드만 보내면 돼요. 파트는 방장이 고른 걸로 진행돼요.</p>
+  </div>
+  <div class="bottom"><button class="cta" id="multiGo" disabled>대기실 들어가기</button></div>
+</section>
+
+<!-- LOBBY -->
+<style>
+.lob h2{font-size:24px;font-weight:800;margin:4px 4px 4px}
+.lob .sub{margin:0 4px 16px;font-size:15px}
+.plist{display:grid;gap:2px;background:var(--card);border-radius:22px;padding:8px}
+.pl{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px}
+.pl b{font-weight:700}
+.pl small{display:block;font-size:13px;color:var(--sub)}
+.pl em{margin-left:auto;font-style:normal;font-size:13px;color:var(--blue);font-weight:700}
+.waiting{display:flex;align-items:center;gap:10px;padding:14px 12px;color:var(--sub);font-size:14px}
+.dot3{display:inline-flex;gap:4px}.dot3 i{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:bl 1.2s infinite}.dot3 i:nth-child(2){animation-delay:.2s}.dot3 i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.2}}
+.warn{margin-top:12px;background:var(--card);border-radius:18px;padding:16px;font-size:14px;line-height:1.6}
+.warn b{display:block;font-size:15px;margin-bottom:4px}
+.lob .btns{display:grid;gap:8px;margin-top:14px}
+</style>
+<section id="v-lobby" class="lob" hidden>
+  <h2 id="lobTitle">대기실</h2>
+  <p class="sub" id="lobSub"></p>
+  <div class="plist" id="plist"></div>
+  <div class="warn" id="lobWarn" hidden></div>
+  <div class="btns">
+    <button class="cta" id="lobStart" disabled>2명 이상 모이면 시작할 수 있어요</button>
+    <button class="ghost" id="lobCopy" hidden>초대 문구 복사하기</button>
+    <button class="ghost" id="lobBots">같은 점수대 페이스메이커와 먼저 하기</button>
+  </div>
+</section>
+
+<!-- RACE -->
+<style>
+.race{display:grid;gap:12px}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+.rhead b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rhead span{font-size:14px;color:var(--sub);font-weight:600}
+.lanes{display:grid;gap:12px;padding:16px 18px}
+.ln{display:grid;grid-template-columns:76px minmax(0,1fr) 40px;align-items:center;gap:10px}
+.ln .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln.me .nm{color:var(--blue);font-weight:800}
+.tr{position:relative;height:8px;border-radius:99px;background:var(--soft)}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--c,#b0b8c1);transition:width .3s ease}
+.knob{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--c,#b0b8c1);border:3px solid var(--card);transform:translate(-50%,-50%);transition:left .3s ease;box-shadow:0 2px 6px #0002}
+.ln.stall .knob{animation:sh .12s 10}
+@keyframes sh{50%{margin-left:-3px}}
+.ln .rk{font-size:13px;font-weight:800;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+.ln.fin .rk{color:var(--blue)}
+.qc{position:relative;overflow:hidden}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:12px}
+.qmeta .again{color:var(--red)}
+.psg{font-size:15px;line-height:1.65;background:var(--soft);border-radius:14px;padding:14px;margin-bottom:14px;white-space:pre-line}
+.psg:empty{display:none}
+.qt{font-size:18px;font-weight:700;line-height:1.5;letter-spacing:-.01em;margin-bottom:16px}
+.ops{display:grid;gap:8px}
+.ops button{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 14px;border-radius:14px;background:var(--soft);text-align:left;font-size:16px;font-weight:500;border:2px solid transparent;transition:transform .1s}
+.ops button:active{transform:scale(.98)}
+.ops button i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--card);font-style:normal;font-weight:800;font-size:14px;color:var(--sub)}
+.ops button.ok{background:var(--ok2);border-color:var(--ok)}
+.ops button.ok i{background:var(--ok);color:#fff}
+.ops button.no{background:var(--red2);border-color:var(--red)}
+.ops button.no i{background:var(--red);color:#fff}
+.ops button:disabled{cursor:default}
+.hintb{margin-top:12px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue2);color:var(--blue);font-size:14px;font-weight:700}
+.hint{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:14px;line-height:1.6}
+.hint b{color:var(--blue)}
+.flash{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px}
+.over{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(3px);text-align:center}
+.over b{font-size:72px;font-weight:800;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
+.over.pen b{color:var(--red);font-size:56px}
+.over span{font-size:15px;font-weight:600;color:var(--sub)}
+</style>
+<section id="v-race" class="race" hidden>
+  <div class="rhead"><b id="rTime">0.0</b><span id="rCount">0 / 10 정답</span></div>
+  <div class="card lanes" id="lanes"></div>
+  <div class="card qc" id="qc">
+    <div class="qmeta"><span id="qPart"></span><span id="qNo"></span></div>
+    <div class="psg en" id="qPsg"></div>
+    <p class="qt en" id="qText"></p>
+    <div class="ops en" id="ops"></div>
+    <button class="hintb" id="hintBtn">문법 힌트 보기</button>
+    <div class="hint" id="hintBox" hidden></div>
+    <div class="flash" id="flash" hidden>오답 · 1초 후 다음 문제</div>
+    <div class="over" id="over" hidden><b id="overNum">3</b><span id="overTxt">준비</span></div>
+  </div>
+</section>
+
+<!-- RANK -->
+<style>
+.rk-h h2{font-size:24px;font-weight:800;margin:4px 4px 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{min-height:44px;border-radius:11px;font-weight:700;color:var(--sub)}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.me-card{display:flex;align-items:center;gap:14px;background:var(--blue);color:#fff;border-radius:22px;padding:18px 20px;margin-bottom:12px}
+.me-card b{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.me-card small{display:block;font-size:13px;opacity:.85}
+.me-card span{font-size:15px;font-weight:600}
+.nickrow{display:flex;gap:8px;margin-bottom:12px}
+.nickrow .inp{min-height:52px;font-size:16px}
+.nickrow button{flex:none;min-height:52px;padding:0 18px;border-radius:16px;background:var(--blue);color:#fff;font-weight:700}
+.lb{background:var(--card);border-radius:22px;padding:6px 8px}
+.lr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 10px;border-radius:14px}
+.lr+.lr{border-top:1px solid var(--line)}
+.lr .n{font-weight:800;font-size:16px;text-align:center;color:var(--sub);font-variant-numeric:tabular-nums}
+.lr.g1 .n{color:#e0a100}.lr.g2 .n{color:#8a97a8}.lr.g3 .n{color:#c07a3c}
+.lr.g1 .n,.lr.g2 .n,.lr.g3 .n{font-size:20px}
+.lr b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr small{font-size:13px;color:var(--sub)}
+.lr em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.lr.mine{background:var(--blue2)}
+.lr.mine b{color:var(--blue)}
+.empty{padding:28px 12px;text-align:center;color:var(--sub);font-size:14px;line-height:1.6}
+</style>
+<section id="v-rank" class="rk-h" hidden>
+  <h2>전체 랭킹</h2>
+  <div class="tabs" id="rankTabs"><button data-i="0" aria-pressed="true">Part 5</button><button data-i="1" aria-pressed="false">Part 7</button></div>
+  <div class="me-card" id="meCard" hidden></div>
+  <div class="nickrow"><input class="inp" id="rankNick" maxlength="10" placeholder="랭킹에 쓸 닉네임" autocomplete="off"><button id="rankNickSave">저장</button></div>
+  <div class="lb" id="lb"><div class="empty">랭킹을 불러오는 중…</div></div>
+  <p class="note">문항당 평균 시간이 빠른 순서예요. 한 번에 맞힌 문제가 6개 이상인 판만 올라가요.</p>
+</section>
+
+<!-- RESULT -->
+<style>
+.res{display:grid;gap:12px}
+.rtop{text-align:center;padding:20px 0 6px}
+.rtop small{font-size:15px;font-weight:600;color:var(--sub)}
+.rtop b{display:block;font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--blue)}
+.rtop p{font-size:15px;color:var(--sub);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles div{background:var(--card);border-radius:18px;padding:14px;text-align:center}
+.tiles small{display:block;font-size:13px;color:var(--sub)}
+.tiles b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.board{padding:8px}
+.board h3,.rev h3{font-size:15px;font-weight:700;padding:10px 12px 4px}
+.rev{padding:8px 8px 12px}
+.ri{padding:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.ri:first-of-type{border-top:0}
+.ri .q{font-weight:600;font-size:15px;margin-bottom:4px}
+.ri .x{color:var(--red);font-weight:700}
+.ri .o{color:var(--ok);font-weight:700}
+.ri .e{color:var(--sub)}
+.res .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:sticky;bottom:0;padding:12px 0 8px;background:linear-gradient(transparent,var(--bg) 30%)}
+</style>
+<section id="v-res" class="res" hidden>
+  <div class="rtop"><small id="resSmall">최종 순위</small><b id="resBig">1위</b><p id="resTip"></p></div>
+  <div class="tiles">
+    <div><small>문항당</small><b id="resPace">–</b></div>
+    <div><small>한 번에 정답</small><b id="resFirst">–</b></div>
+    <div><small>총 시간</small><b id="resTime">–</b></div>
+  </div>
+  <div class="card chal" id="chalBox" hidden></div>
+  <div class="card" id="rankBox" hidden></div>
+  <div class="card board" id="board"></div>
+  <div class="card rev" id="rev"></div>
+  <div class="btns"><button class="ghost" id="resHome">처음으로</button><button class="cta" id="resAgain">한 판 더</button></div>
+</section>
+
+</div>
+
+<script>
+{
+const P5=[
+["The marketing team will meet ------- 3 P.M. to discuss the new campaign.",["at","on","in","by"],"시각 앞에는 at. on은 요일·날짜, in은 월·연도 앞에 써요."],
+["Ms. Park asked her assistant to send the report -------.",["immediately","immediate","immediacy","more immediate"],"동사 send를 꾸미는 자리라 부사 immediately."],
+["All employees must submit their expense reports ------- the end of the month.",["by","until","since","during"],"‘~까지 완료’는 by. until은 상태가 계속될 때 써요."],
+["The hotel offers a ------- breakfast to all guests.",["complimentary","complimenting","compliment","complimented"],"complimentary = 무료의. 명사 breakfast 앞 형용사 자리."],
+["------- the heavy rain, the outdoor concert was held as scheduled.",["Despite","Although","Because","Even"],"뒤에 명사구(the heavy rain)만 오니 전치사 Despite. Although는 절이 와야 해요."],
+["The manager was impressed by the ------- of the proposal.",["clarity","clear","clearly","clarify"],"the와 of 사이는 명사 자리 → clarity."],
+["Customers ------- purchase two items will receive a free gift.",["who","which","whose","whom"],"사람 선행사 + 뒤에 동사 purchase → 주격 관계대명사 who."],
+["The company has ------- expanded its operations into Southeast Asia.",["recently","recent","recentness","more recent"],"has와 p.p. 사이는 부사 자리 → recently."],
+["Please contact Mr. Lee if you have ------- questions about the schedule.",["any","much","every","each"],"if절 + 복수명사 questions → any. every/each는 단수명사와 써요."],
+["The quarterly sales figures were ------- higher than expected.",["significantly","significant","significance","signify"],"비교급 higher를 꾸미는 부사 → significantly."],
+["Neither the director ------- the staff members were informed of the change.",["nor","or","and","but"],"neither A nor B 짝꿍 표현."],
+["The training session has been postponed ------- further notice.",["until","by","within","among"],"until further notice = 추후 공지가 있을 때까지. 통째로 외우기."],
+["Applicants must have at least three years of ------- experience.",["relevant","relevance","relevantly","relevancy"],"명사 experience 앞 형용사 자리 → relevant(관련된)."],
+["Ms. Chen will be responsible for ------- the new interns.",["supervising","supervise","supervised","supervision"],"전치사 for 뒤 + 목적어 the new interns → 동명사 supervising."],
+["The conference room is too small to ------- all of the participants.",["accommodate","deliver","attend","arrive"],"accommodate = (인원을) 수용하다. 어휘 문제."],
+["If the shipment ------- late, we will contact the supplier.",["arrives","arrived","will arrive","arriving"],"조건 부사절은 미래 대신 현재시제 → arrives."],
+["The new policy will take ------- next Monday.",["effect","effective","effectively","affect"],"take effect = 시행되다. 자주 나오는 덩어리 표현."],
+["Mr. Kim is the most ------- candidate for the position.",["qualified","qualify","qualification","qualifying"],"the most + 형용사 + 명사 → qualified(자격을 갖춘)."],
+["The store will remain open ------- the renovation.",["during","while","for","since"],"뒤에 명사 the renovation → 전치사 during. while은 절이 와요."],
+["The CEO thanked the staff for ------- hard work this year.",["their","them","they","theirs"],"명사 hard work 앞 소유격 → their."],
+["The budget proposal must be ------- by the finance department.",["approved","approve","approving","approval"],"must be + p.p. + by → 수동태 approved."],
+["Ticket prices vary ------- on the seat location.",["depending","depended","depends","dependent"],"depending on = ~에 따라. 덩어리 표현."],
+["The report was so detailed ------- it took two hours to read.",["that","which","what","as"],"so ~ that 구문 = 너무 ~해서 …하다."],
+["Our ------- customer service has earned us many loyal clients.",["exceptional","exception","exceptionally","except"],"명사구 customer service 앞 형용사 자리 → exceptional."],
+["Ms. Yoon has worked at the firm ------- 2019.",["since","for","from","ago"],"현재완료 + 시작 시점 → since. for는 기간(for five years)."],
+["Please read the instructions ------- before using the machine.",["carefully","careful","care","caring"],"동사 read를 꾸미는 부사 → carefully."],
+["The seminar was attended by ------- 200 people.",["approximately","approximate","approximation","approximating"],"숫자 앞 ‘약’ → 부사 approximately."],
+["------- you need assistance, please call the front desk.",["Should","Would","Had","Were"],"If you should need에서 If를 빼고 도치 → Should you need."],
+["The shipment was sent to the wrong address, so it had to be -------.",["returned","resigned","reminded","retired"],"잘못 간 물건은 반송 → returned. 어휘 문제."],
+["Employees may work from home ------- in the office on Fridays.",["or","nor","so","yet"],"from home과 in the office 중 선택 → or."]
+];
+const PS={
+a:"To: All staff\nFrom: Facilities team\nSubject: Elevator maintenance\n\nThe east elevators will be closed for maintenance from Monday, May 4, through Wednesday, May 6. During this time, please use the west elevators or the stairs. We apologize for any inconvenience.",
+b:"GREEN LEAF CAFÉ — Now open on Main Street!\nShow this flyer and get 20% off any drink until June 30.\nFree Wi-Fi and study rooms available.\nOpen daily, 7 A.M. – 10 P.M.",
+c:"Jina Han [9:12 A.M.]: The client meeting moved to 2 P.M. Can you bring the product samples?\nTom Reed [9:15 A.M.]: Sure. Should I print the price list too?\nJina Han [9:16 A.M.]: Yes, five copies, please.",
+d:"Riverside Library will introduce a self-checkout system on July 1. Staff members will be at the entrance to help visitors during the first two weeks. A valid membership card is required to use the new system.",
+e:"Dear Mr. Ortiz,\nThank you for your order (#4471). Unfortunately, the blue desk lamp you ordered is out of stock. It is expected to be available again on March 15. If you would prefer a refund, please reply to this e-mail.\nSincerely, Brightway Home Goods"
+};
+const P7=[
+["a","What is the purpose of the e-mail?",["To announce a temporary closure","To introduce new staff","To request repairs","To change office hours"],"첫 문장에 east elevators가 점검으로 닫힌다고 나와요. 목적 문제는 첫 문단!"],
+["a","How long will the maintenance last?",["Three days","One day","One week","Two weeks"],"May 4(월) ~ May 6(수) → 3일."],
+["b","What can customers get by showing the flyer?",["A discount on drinks","A free meal","A free study room","A membership card"],"20% off any drink → 음료 할인."],
+["b","What is NOT mentioned about the café?",["Free parking","Free Wi-Fi","Study rooms","Daily hours"],"NOT 문제는 보기를 하나씩 지문과 대조. 주차는 언급이 없어요."],
+["c","At 9:15 A.M., what does Mr. Reed mean when he writes, \"Sure\"?",["He will bring the samples.","He will attend at 9 A.M.","He will cancel the meeting.","He will call the client."],"바로 앞 질문(샘플 가져올 수 있어?)에 대한 대답이에요. 의도 파악은 앞 문장을 보세요."],
+["c","What does Ms. Han ask Mr. Reed to print?",["Five copies of a price list","A meeting agenda","Product samples","Client contracts"],"price list → five copies."],
+["d","What will happen on July 1?",["A new checkout system will begin.","The library will close.","Membership fees will rise.","New staff will be hired."],"self-checkout system을 도입한다고 나와요."],
+["d","What is required to use the new system?",["A membership card","A staff member's help","An online account","A reservation"],"A valid membership card is required → 패러프레이즈에 주의."],
+["e","Why did Brightway Home Goods write to Mr. Ortiz?",["An item is unavailable.","His payment failed.","His order was shipped.","A price has changed."],"out of stock = 재고 없음 → unavailable로 바꿔 말했어요."],
+["e","What is Mr. Ortiz asked to do if he wants a refund?",["Reply to the e-mail","Visit the store","Call customer service","Fill out a form"],"please reply to this e-mail 그대로."]
+].map(([k,q,o,e])=>[q,o,e,PS[k]]);
+const H5=["빈칸 뒤 3 P.M.은 ‘시각’이에요. 시각·요일·월 앞에 쓰는 전치사는 각각 달라요.","문장이 이미 완전해요(send the report). 동사를 꾸미는 품사는?","‘월말까지 제출 완료’처럼 마감 기한을 나타내는 전치사를 찾으세요.","a ___ breakfast: 관사와 명사 사이는 형용사 자리. 뜻은 ‘무료의’.","빈칸 뒤가 절(주어+동사)인지 명사구인지 보세요. 명사구면 전치사.","the ___ of: 관사 뒤, 전치사 앞은 명사 자리.","선행사가 사람(Customers)이고 빈칸 뒤에 주어 없이 동사가 와요 → 주격 관계대명사.","has ___ expanded: 조동사와 p.p. 사이는 부사 자리.","if절 + 복수명사 questions. every·each는 단수명사와만 써요.","비교급 higher를 꾸미는 건 부사예요.","Neither를 보면 짝이 되는 상관접속사를 떠올리세요.","‘추후 공지가 있을 때까지’라는 관용 표현 ___ further notice.","years of ___ experience: 명사 앞은 형용사 자리.","전치사 for 뒤에서 목적어(the new interns)까지 가지려면 동명사.","‘참가자 전원을 수용하다’라는 뜻의 타동사를 찾으세요.","If 조건절에서는 미래 내용도 현재시제로 써요.","take ___ = 시행되다. 명사가 들어가는 관용 표현.","the most + ___ + 명사: 최상급 뒤 형용사 자리.","뒤에 명사(the renovation)만 있어요. 절이면 접속사, 명사면 전치사.","명사 hard work 앞에는 ‘~의’ 역할을 하는 대명사.","must be ___ by: be동사 + 빈칸 + by → 수동태.","___ on = ‘~에 따라’. -ing로 시작하는 관용 표현.","so ~ ___ 구문: ‘너무 ~해서 …하다’.","Our ___ customer service: 소유격과 명사구 사이는 형용사 자리.","현재완료(has worked) + 시작 시점(2019): 기간이 아니라 ‘~이후로’.","read the instructions(완전한 문장) 뒤에서 동사를 꾸미는 부사.","숫자 200 앞에서 ‘약, 대략’을 뜻하는 부사.","If you should need ~에서 If가 생략되면 조동사가 앞으로 나와요(도치).","주소가 잘못돼 ‘되돌려 보내져야’ 했다: 뜻으로 고르는 어휘 문제.","from home ___ in the office: 둘 중 하나를 고르는 등위접속사."];
+const H7=["목적 문제는 Subject 줄과 첫 문장에 답이 있어요.","From ~ through ~ 날짜를 세어 보세요 (월~수).","‘Show this flyer and get ~’ 문장을 찾으세요.","NOT 문제: 보기 4개를 지문에서 하나씩 지워 나가세요.","의도 파악: “Sure” 바로 앞 메시지가 무엇을 요청했는지 보세요.","Jina Han의 마지막 메시지 ‘five copies’는 무엇의 사본일까요?","July 1이 나오는 첫 문장을 보세요.","‘is required’ 문장을 찾으세요.","Unfortunately 뒤 문장이 핵심이에요. out of stock을 다른 말로 바꾸면?","refund가 나오는 마지막 문장을 보세요."];
+P5.forEach((x,i)=>{x[3]="";x[4]=H5[i]});P7.forEach((x,i)=>x[4]=H7[i]);
+const PART=[{n:"Part 5",d:"단문 빈칸 · 30문제",bank:P5,m:1},{n:"Part 7",d:"짧은 독해 · 10문제",bank:P7,m:2.5}];
+const LV=[{n:"입문",s:30},{n:"보통",s:20},{n:"고수",s:13},{n:"만점",s:8}];
+const BANDS=[{n:"RC 300점 미만",max:295,s:25},{n:"RC 300~370점",max:370,s:18},{n:"RC 375~425점",max:425,s:13},{n:"RC 430점 이상",max:495,s:9}];
+const COLORS=["#3182f6","#f59e0b","#8b5cf6","#ef4f8b","#14b8a6","#64748b"];
+const N=10,PEN=1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=s=>s.toFixed(1)+"초";
+const bandOf=sc=>BANDS.findIndex(b=>sc<=b.max);
+
+/* ---------- state ---------- */
+let st=LS.get("rcr",{part:0,lv:1,nick:"",score:"",noScore:false,best:[0,0],count:0,right:0});
+let view="home",mode="solo",race=null,raf=0,room=null,roomState="idle",myPeer=null,lastAdopt="";
+const save=()=>LS.set("rcr",st);
+
+/* ---------- views ---------- */
+const VIEWS=["home","solo","multi","lobby","race","res","rank","fb","admin","chal","lock"];
+function go(v){
+  view=v;VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
+  $("back").hidden=v==="home";$("logo").hidden=v!=="home";
+  $("topchip").textContent=v==="race"?(race?PART[race.part].n:""):v==="home"?"Part 5 · 7":"";
+  $("topchip").hidden=!$("topchip").textContent;
+  window.scrollTo(0,0);
+  if(v==="home")homeStats();
+}
+function homeStats(){
+  $("sBest").textContent=st.best[0]?fmt(st.best[0]):"–";
+  $("sCount").textContent=st.count;
+  $("sAcc").textContent=st.count?Math.round(100*st.right/st.count)+"%":"–";
+}
+function seg(el,items,cur,fn){
+  el.innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span></button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)};
+}
+function soloSetup(){
+  seg($("soloPart"),PART,st.part,i=>{st.part=i;save();soloSetup()});
+  seg($("soloLv"),LV.map(l=>({n:l.n,d:"문항당 "+Math.round(l.s*PART[st.part].m)+"초"})),st.lv,i=>{st.lv=i;save();soloSetup()});
+}
+function multiSetup(){
+  $("nick").value=st.nick;$("score").value=st.score;$("noScore").checked=st.noScore;$("score").disabled=st.noScore;
+  seg($("multiPart"),PART,st.part,i=>{st.part=i;save();multiSetup()});
+  multiCheck();
+}
+function myBand(){if(st.noScore)return 0;const s=+st.score;return s>=5&&s<=495?bandOf(s):-1}
+function multiCheck(){
+  const b=myBand();
+  $("bandTxt").innerHTML=b<0?"점수를 입력하면 비슷한 점수대와 매칭돼요.":`<b>${BANDS[b].n}</b> 그룹과 매칭돼요 · 목표 문항당 ${Math.round(BANDS[b].s*PART[st.part].m)}초`;
+  const codeTab=$("mCode").hidden===false;
+  $("multiGo").textContent=codeTab?"방 만들기":"대기실 들어가기";
+  $("multiGo").disabled=!(st.nick.trim()&&(codeTab||b>=0));
+  $("codeJoin").disabled=!(st.nick.trim()&&/^\d{4}$/.test($("codeIn").value));
+}
+
+/* ---------- race engine ---------- */
+function newRace({part,seed,racers,id,multi}){
+  const r=rng(seed);
+  const qs=shuf(PART[part].bank,r).slice(0,N).map(q=>{const o=shuf(q[1].map((t,i)=>({t,i})),r);return{q:q[0],opts:o,ans:q[1][0],e:q[2],p:q[3]||"",h:q[4]||""}});
+  return{part,qs,queue:qs.slice(),right:0,first:0,hints:0,log:[],racers,id,multi,t0:0,lt:0,running:false,lock:false,cur:null,done:false,fin:0};
+}
+function laneHTML(){
+  $("lanes").innerHTML=race.racers.map((x,i)=>`<div class="ln${x.me?" me":""}" id="ln${i}" style="--c:${x.c}"><span class="nm">${esc(x.name)}</span><div class="tr"><div class="fill" id="fl${i}" style="width:0"></div><div class="knob" id="kn${i}" style="left:0"></div></div><span class="rk" id="rk${i}"></span></div>`).join("");
+}
+function setLane(i,p,label,fin){
+  const f=$("fl"+i),k=$("kn"+i);if(!f)return;
+  const w=Math.min(p,1)*100;f.style.width=w+"%";k.style.left=`calc(11px + ${Math.min(p,1)} * (100% - 22px))`;
+  $("rk"+i).textContent=label||"";$("ln"+i).classList.toggle("fin",!!fin);
+}
+function startRace(){
+  go("race");laneHTML();race.racers.forEach((_,i)=>setLane(i,0));
+  $("qPart").textContent=PART[race.part].n;$("qNo").textContent="";$("qText").textContent="";$("qPsg").textContent="";$("ops").innerHTML="";
+  $("rTime").textContent="0.0";$("rCount").textContent=`0 / ${N} 정답`;
+  const ov=$("over");ov.hidden=false;ov.classList.remove("pen");$("overTxt").textContent="곧 시작해요";
+  let c=3;$("overNum").textContent=c;
+  const R=race,iv=setInterval(()=>{if(race!==R){clearInterval(iv);return}c--;if(c>0){$("overNum").textContent=c;return}
+    clearInterval(iv);ov.hidden=true;race.running=true;race.t0=performance.now();race.lt=0;showQ();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},800);
+  pushPresence();
+}
+function showQ(){
+  const q=race.cur=race.queue.shift();
+  $("qNo").innerHTML=(q.tried?`<span class="again">다시 도전 · </span>`:"")+`${race.right+1} / ${N}`;
+  $("qPsg").textContent=q.p;$("qText").textContent=q.q;
+  $("ops").innerHTML=q.opts.map((o,k)=>`<button data-a="${o.i}"><i>${"ABCD"[k]}</i><span>${esc(o.t)}</span></button>`).join("");
+  $("hintBox").hidden=true;$("hintBtn").hidden=false;
+  race.lock=false;q.st=performance.now();
+}
+function answer(btn){
+  if(!race||!race.running||race.lock)return;race.lock=true;
+  const q=race.cur,a=+btn.dataset.a,ok=a===0,took=(performance.now()-q.st)/1000;
+  $("ops").querySelectorAll("button").forEach(b=>{b.disabled=true;if(+b.dataset.a===0&&ok)b.classList.add("ok")});
+  if(!q.tried){race.log.push({q:q.q,pick:q.opts.find(o=>o.i===a).t,ans:q.ans,e:q.e,ok,took,hint:!!q.hinted});st.count++;if(ok)st.right++;save()}
+  if(ok){race.right++;if(!q.tried)race.first++}
+  else{btn.classList.add("no");q.tried=1;race.queue.push(q);const me=race.racers.findIndex(x=>x.me);$("ln"+me).classList.add("stall");penalty()}
+  $("rCount").textContent=`${race.right} / ${N} 정답`;
+  pushPresence();
+  if(ok)setTimeout(()=>{if(race.right>=N)finish();else showQ()},300);
+}
+function penalty(){
+  const R=race;$("flash").hidden=false;
+  setTimeout(()=>{$("flash").hidden=true;if(race!==R)return;const me=race.racers.findIndex(x=>x.me);$("ln"+me)?.classList.remove("stall");if(race.running)showQ()},PEN*1000);
+}
+function showHint(){
+  if(!race||!race.running||race.lock)return;const q=race.cur;
+  if(!q.hinted){q.hinted=1;race.hints++}
+  $("hintBox").innerHTML="<b>힌트</b> "+esc(q.h);$("hintBox").hidden=false;$("hintBtn").hidden=true;
+}
+function tick(){
+  if(!race)return;
+  const now=(performance.now()-race.t0)/1000,dt=Math.max(0,now-race.lt);race.lt=now;
+  if(race.running)$("rTime").textContent=now.toFixed(1);
+  race.racers.forEach((x,i)=>{
+    if(x.me)setLane(i,race.right/N,race.done?fmt(race.fin):"",race.done);
+    else if(x.bot){if(!x.end){x.p+=dt/(x.sec*N)*(1+Math.sin(now*x.f)*(x.w??.3));if(x.p>=1){x.p=1;x.end=now}}setLane(i,x.p,x.end?fmt(x.end):"",!!x.end)}
+  });
+  if(race.multi)renderPeerLanes();
+  if(view==="res")renderBoard();
+  raf=requestAnimationFrame(tick);
+}
+function finish(){
+  race.running=false;race.done=true;race.fin=(performance.now()-race.t0)/1000;
+  const pace=race.fin/N,cheat=race.first<6;
+  if(!cheat&&(!st.best[race.part]||pace<st.best[race.part])){st.best[race.part]=+pace.toFixed(2);race.pb=true}
+  save();pushPresence();
+  $("resPace").textContent=fmt(pace);$("resFirst").textContent=`${race.first}/${N}`;$("resTime").textContent=fmt(race.fin);
+  const goal=race.goal;
+  $("resTip").textContent=cheat?"한 번에 맞힌 문제가 6개 미만이라 기록에서 제외돼요.":race.pb?"새 최고 기록이에요!":pace>goal?`목표(문항당 ${Math.round(goal)}초)보다 느려요. 모르면 찍고 넘어가는 것도 전략이에요.`:race.first<8?"속도는 충분해요. 이제 정확도를 올려 보세요.":"좋아요. 한 단계 위에 도전해 보세요.";
+  const wrong=race.log.filter(x=>!x.ok),slow=race.log.filter(x=>x.ok).sort((a,b)=>b.took-a.took).slice(0,2);
+  const item=(x,w)=>`<div class="ri"><p class="q en">${esc(x.q)}</p>${w?`<span class="x">내 답 ${esc(x.pick)}</span> · `:""}<span class="o">정답 ${esc(x.ans)}</span>${w?"":` · ${x.took.toFixed(1)}초`}${x.hint?' · <span class="e">힌트 사용</span>':""}<p class="e">${esc(x.e)}</p></div>`;
+  $("rev").innerHTML=(wrong.length?`<h3>틀린 문제 ${wrong.length}개</h3>`+wrong.map(x=>item(x,1)).join(""):`<h3>한 번도 안 틀렸어요</h3>`)+(slow.length?`<h3>맞혔지만 오래 걸린 문제</h3>`+slow.map(x=>item(x,0)).join(""):"");
+  const R=race;
+  setTimeout(()=>{if(race===R){go("res");renderBoard();renderChalBox();renderRankBox();trySubmit()}},700);
+}
+function standings(){
+  return race.racers.map((x,i)=>{
+    if(x.me)return{name:x.name,c:x.c,me:1,t:race.done?race.fin:null,p:race.right/N};
+    if(x.bot)return{name:x.name,c:x.c,t:x.end||null,p:x.p};
+    const pr=peerPresence(x.peer);return{name:x.name,c:x.c,t:pr&&pr.rid===race.id&&pr.fin?pr.fin:null,p:pr&&pr.rid===race.id?(pr.prog||0)/N:0,gone:!pr};
+  }).sort((a,b)=>(a.t??1e9)-(b.t??1e9)||b.p-a.p);
+}
+function renderBoard(){
+  const s=standings(),cheat=race.first<6,myRank=s.findIndex(x=>x.me)+1;
+  if(race.kind==="chal"){const win=race.fin<=race.chal.secs;$("resBig").textContent=cheat?"기록 무효":win?"도전 성공":"도전 실패";$("resSmall").textContent=`도전자 기록 ${mmss(race.chal.secs)} · 내 기록 ${mmss(race.fin)}`}
+  else{$("resBig").textContent=cheat?"기록 무효":`${myRank}위`;
+  $("resSmall").textContent=race.multi?`${s.length}명 중 최종 순위`:`페이스메이커 ${s.length-1}명과 경주`}
+  const h=`<h3>${race.multi?"실시간 순위":"순위"}</h3>`+s.map((x,i)=>`<div class="pl"><span class="av" style="background:${x.c}">${i+1}</span><span><b>${esc(x.name)}${x.me&&x.name!=="나"?" (나)":""}</b><small>${x.t?"완주":x.gone?"나감":"달리는 중 · "+Math.round(x.p*100)+"%"}</small></span><em>${x.t?fmt(x.t):""}</em></div>`).join("");
+  if($("board").dataset.h!==h){$("board").innerHTML=h;$("board").dataset.h=h}
+}
+
+/* ---------- solo ---------- */
+function solo(){
+  const goal=LV[st.lv].s*PART[st.part].m;
+  const bots=[{n:"여유 페이스",k:1.25,c:"#b0b8c1"},{n:"목표 페이스",k:1,c:"#f59e0b"},{n:"공격 페이스",k:.8,c:"#8b5cf6"}];
+  mode="solo";
+  const seed=Math.floor(Math.random()*10000);
+  race=newRace({part:st.part,seed,multi:false,racers:[{me:1,name:st.nick.trim()||"나",c:"#3182f6"},...bots.map(b=>({bot:1,name:b.n,c:b.c,p:0,sec:goal*b.k*(.93+Math.random()*.14),f:.5+Math.random()}))]});
+  race.goal=goal;race.seed=seed;race.kind="solo";startRace();
+}
+function parseCode(t){const m=String(t).replace(/[\s-]/g,"").match(/^([57])(\d{4})(\d{3})$/);return m?{part:m[1]==="7"?1:0,seed:+m[2],secs:+m[3]}:null}
+function makeCode(){return `${race.part?7:5}-${String(race.seed).padStart(4,"0")}-${String(Math.min(999,Math.round(race.fin))).padStart(3,"0")}`}
+function challenge(c){
+  mode="solo";
+  race=newRace({part:c.part,seed:c.seed,multi:false,racers:[{me:1,name:st.nick.trim()||"나",c:"#3182f6"},{bot:1,name:"도전자 기록",c:"#f59e0b",p:0,sec:Math.max(c.secs,1)/N,f:1,w:0}]});
+  race.goal=c.secs/N;race.seed=c.seed;race.kind="chal";race.chal=c;startRace();
+}
+const mmss=t=>t>=60?`${Math.floor(t/60)}분 ${Math.round(t%60)}초`:`${t.toFixed(1)}초`;
+function renderChalBox(){
+  const box=$("chalBox");
+  if(view!=="res"||!race||race.multi||race.seed==null||race.first<6){box.hidden=true;return}
+  const code=makeCode();box.hidden=false;
+  const head=race.kind==="chal"?(race.fin<=race.chal.secs?"이겼어요! 이제 내가 코드를 보낼 차례":"졌지만 내 기록으로 다시 코드를 보낼 수 있어요"):"친구에게 대결 코드를 보내 보세요";
+  box.innerHTML=`<p style="font-weight:700">${head}</p><p class="code">${code}</p><p class="sub" style="font-size:14px">친구는 ‘친구랑 대결’에서 이 코드로 입장하면 내 기록과 같은 문제로 붙어요</p><button class="cta" id="chalCopy">대결 코드 복사하기</button>`;
+  $("chalCopy").onclick=()=>{
+    const nk=st.nick.trim(),who=nk?nk+"님이":"내가";
+    const txt=`[RC 레이스] ${who} ${PART[race.part].n} 10문제를 ${mmss(race.fin)}에 끝냈어요. 이길 수 있어? 🏁\n도전 코드: ${code}\n(인스타 프로필 링크 → ‘친구랑 대결’ → 코드로 입장)`;
+    const done=()=>{$("chalCopy").textContent="복사됐어요! 카톡에 붙여넣기 하세요"};
+    try{navigator.clipboard.writeText(txt).then(done,()=>{$("chalCopy").textContent="복사가 안 되면 위 코드를 직접 알려주세요"})}catch(e){$("chalCopy").textContent="복사가 안 되면 위 코드를 직접 알려주세요"}
+  };
+}
+function botsForBand(){
+  const b=Math.max(0,myBand()),goal=BANDS[b].s*PART[st.part].m;
+  mode="solo";
+  const names=["같은 점수대 A","같은 점수대 B","같은 점수대 C"],ks=[1.2,1,.85];
+  race=newRace({part:st.part,seed:Math.floor(Math.random()*1e9),multi:false,racers:[{me:1,name:st.nick||"나",c:"#3182f6"},...names.map((n,i)=>({bot:1,name:n,c:COLORS[i+1],p:0,sec:goal*ks[i]*(.93+Math.random()*.14),f:.5+Math.random()}))]});
+  race.goal=goal;leaveLobby();startRace();
+}
+
+/* ---------- multiplayer (room presence) ---------- */
+const roomP=(typeof claude!=="undefined"&&claude&&claude.use)?claude.use("room").catch(()=>null):Promise.resolve(null);
+let roomUnsub=null,lr=null,code="";
+function peerPresence(peer){if(!lr)return null;const p=lr.peers().find(x=>x.peer===peer);return p?p.presence:null}
+function pushPresence(){
+  if(!lr||mode!=="multi")return;
+  const base={nick:st.nick.slice(0,10),score:st.noScore?0:+st.score||0,band:myBand(),part:st.part};
+  if(race&&race.multi)lr.presence({...base,part:race.part,st:race.done?"done":"race",rid:race.id,prog:race.right,fin:race.done?+race.fin.toFixed(2):null,race:race.host?{id:race.id,seed:race.seed,m:race.racers.map(r=>r.peer)}:null}).catch(()=>{});
+  else lr.presence({...base,st:"wait",rid:null,prog:0,fin:null,race:null}).catch(()=>{});
+}
+function lobbyPeers(){
+  if(!lr)return[];
+  return lr.peers().filter(p=>p.kind==="viewer"&&p.presence&&p.presence.st==="wait"&&typeof p.presence.nick==="string"&&(code||(p.presence.band===myBand()&&p.presence.part===st.part)));
+}
+const goalFor=part=>(code?LV[1].s:BANDS[Math.max(0,myBand())].s)*PART[part].m;
+function renderLobby(){
+  if(view!=="lobby")return;
+  const b=Math.max(0,myBand());
+  $("lobTitle").textContent=code?"방 코드 "+code:BANDS[b].n+" 대기실";
+  $("lobSub").textContent=code?`친구에게 코드 ${code}를 알려주세요 · ${PART[st.part].n}`:`${PART[st.part].n} · 문항당 목표 ${Math.round(goalFor(st.part))}초`;
+  $("lobBots").hidden=!!code;$("lobCopy").hidden=!code;$("lobBots").textContent="같은 점수대 페이스메이커와 먼저 하기";
+  if(roomState==="connecting"){$("plist").innerHTML=`<div class="waiting"><span class="dot3"><i></i><i></i><i></i></span>연결하는 중…</div>`;return}
+  if(roomState==="off"){
+    $("plist").innerHTML=`<div class="pl"><span class="av" style="background:#3182f6">${esc((st.nick||"나")[0])}</span><span><b>${esc(st.nick)} (나)</b><small>${code?"방 코드 "+esc(code):esc(BANDS[b].n)}</small></span></div>`;
+    $("lobWarn").hidden=false;$("lobWarn").innerHTML="<b>실시간 대결에 연결할 수 없어요</b>실시간 대결은 이 페이지에 초대받아 로그인한 사람끼리만 연결돼요."+(code?"":" 아래 버튼으로 같은 점수대 페이스메이커와 먼저 겨뤄 보세요.");
+    $("lobStart").disabled=true;$("lobStart").textContent="실시간 대결을 쓸 수 없어요";$("lobCopy").hidden=true;
+    if(code){$("lobBots").hidden=false;$("lobBots").textContent="내가 먼저 달리고 대결 코드 받기"}return;
+  }
+  $("lobWarn").hidden=true;
+  const ps=lobbyPeers();
+  $("plist").innerHTML=ps.map((p,i)=>`<div class="pl"><span class="av" style="background:${COLORS[i%COLORS.length]}">${esc(String(p.presence.nick)[0]||"?")}</span><span><b>${esc(p.presence.nick)}${p.sameTab?" (나)":""}</b><small>${p.presence.score?"RC "+esc(p.presence.score)+"점":"점수 없음"}</small></span>${p.sameTab?"":"<em>대기 중</em>"}</div>`).join("")+(ps.length<2?`<div class="waiting"><span class="dot3"><i></i><i></i><i></i></span>${code?"친구가 코드를 입력하면 여기에 나타나요.":"같은 점수대 상대를 기다리는 중이에요."}</div>`:"");
+  $("lobStart").disabled=ps.length<2;
+  $("lobStart").textContent=ps.length<2?"2명 이상 모이면 시작할 수 있어요":`${Math.min(ps.length,6)}명으로 시작하기`;
+}
+function racersFromPeers(peers){
+  return peers.map((p,i)=>({peer:p.peer,me:p.sameTab?1:0,name:String((p.presence&&p.presence.nick)||"참가자").slice(0,10),c:COLORS[i%COLORS.length]}));
+}
+function hostStart(){
+  const ps=lobbyPeers().slice(0,6);if(ps.length<2||!ps.some(p=>p.sameTab))return;
+  const seed=Math.floor(Math.random()*1e9),id="r"+seed.toString(36);
+  mode="multi";race=newRace({part:st.part,seed,id,multi:true,racers:racersFromPeers(ps)});
+  race.seed=seed;race.host=1;race.goal=goalFor(st.part);lastAdopt=id;
+  startRace();
+}
+function checkAdopt(){
+  if(view!=="lobby"||!lr)return;
+  for(const p of lr.peers()){
+    const r=p.presence&&p.presence.race;
+    if(p.sameTab||!r||typeof r.id!=="string"||r.id===lastAdopt||!Array.isArray(r.m)||!r.m.includes(myPeer))continue;
+    const part=p.presence.part===1?1:0;
+    if(!code&&(part!==st.part||p.presence.band!==myBand()))continue;
+    lastAdopt=r.id;
+    const peers=r.m.map(id=>lr.peers().find(x=>x.peer===id)).filter(Boolean);
+    mode="multi";race=newRace({part,seed:+r.seed||1,id:r.id,multi:true,racers:racersFromPeers(peers)});
+    race.goal=goalFor(part);startRace();return;
+  }
+}
+function renderPeerLanes(){
+  race.racers.forEach((x,i)=>{if(x.me||x.bot)return;const pr=peerPresence(x.peer);
+    if(!pr){setLane(i,0,"나감");return}
+    const on=pr.rid===race.id;setLane(i,on?(pr.prog||0)/N:0,on&&pr.fin?fmt(pr.fin):"",on&&!!pr.fin)});
+}
+async function enterLobby(c){
+  if(typeof c==="string")code=c;
+  mode="multi";race=null;go("lobby");
+  if(!room){roomState="connecting";renderLobby();
+    const r=await Promise.race([roomP,new Promise(res=>setTimeout(()=>res("slow"),12000))]);
+    if(r&&r!=="slow")room=r;else{roomState="off";renderLobby();return}
+  }
+  const want=code?"c"+code:"";
+  if(!lr||(want?lr.name!==want:lr!==room)){
+    await dropLr();
+    if(want){roomState="connecting";renderLobby();try{lr=await room.join(want)}catch(e){roomState="off";renderLobby();return}}
+    else lr=room;
+    roomUnsub=lr.onPeers(ch=>{const me=ch.peers.find(p=>p.sameTab);if(me)myPeer=me.peer;renderLobby();checkAdopt()},()=>{roomState="off";renderLobby()});
+  }
+  roomState="on";pushPresence();renderLobby();
+}
+async function dropLr(){
+  if(roomUnsub){roomUnsub();roomUnsub=null}
+  if(lr&&lr!==room){try{await lr.leave()}catch(e){}}
+  lr=null;
+}
+function leaveLobby(){if(lr){lr.presence({st:"away",race:null,rid:null}).catch(()=>{})}if(code)dropLr()}
+
+/* ---------- ranking (db) ---------- */
+const VERSION="v1.0";
+let db=null,uid=null,rows=[],dbState="loading",rankTab=0;
+const hasC=typeof claude!=="undefined"&&claude&&claude.use;
+const dbP=hasC?Promise.all([claude.use("db").catch(()=>null),claude.use("user").catch(()=>null)]):Promise.resolve([null,null]);
+const dbTimer=setTimeout(()=>{if(dbState==="loading"){dbState="off";renderRank();renderRankBox()}},12000);
+dbP.then(async([d,u])=>{
+  if(!d||!u){dbState="off";clearTimeout(dbTimer);renderRank();renderRankBox();return}
+  db=d;try{uid=await u.id()}catch(e){uid=null}
+  $("goRank").hidden=false;
+  db.collection("scores").onSnapshot(snap=>{clearTimeout(dbTimer);rows=snap.docs.map(x=>({id:x.id,d:x.data()}));dbState="on";renderRank();renderRankBox();trySubmit()},
+    ()=>{clearTimeout(dbTimer);dbState="off";renderRank();renderRankBox()});
+});
+const KEY=["p5","p7"];
+const okRec=r=>r&&typeof r.pace==="number"&&r.pace>=0.5&&r.pace<999;
+function board(part){
+  const k=KEY[part];
+  return rows.filter(r=>r.d&&typeof r.d.nick==="string"&&okRec(r.d[k])).map(r=>({id:r.id,nick:r.d.nick.slice(0,10),rc:+r.d.rc||0,pace:r.d[k].pace,first:+r.d[k].first||0})).sort((a,b)=>a.pace-b.pace||b.first-a.first);
+}
+function renderRank(){
+  if(view!=="rank")return;
+  $("rankTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===rankTab));
+  if(dbState==="loading"){$("lb").innerHTML='<div class="empty">랭킹을 불러오는 중…</div>';return}
+  if(dbState==="off"){$("lb").innerHTML='<div class="empty">랭킹에 연결할 수 없어요.<br>Claude에 로그인한 상태로 열어야 랭킹이 보여요.</div>';$("meCard").hidden=true;return}
+  const L=board(rankTab),mi=L.findIndex(x=>x.id===uid);
+  $("meCard").hidden=false;
+  $("meCard").innerHTML=mi>=0?`<b>${mi+1}위</b><span><small>${esc(L[mi].nick)} · ${L.length}명 중</small>문항당 ${L[mi].pace.toFixed(1)}초</span>`:`<span><small>아직 기록이 없어요</small>${PART[rankTab].n}를 한 판 달리면 순위가 생겨요</span>`;
+  $("lb").innerHTML=L.length?L.slice(0,100).map((x,i)=>`<div class="lr${i<3?" g"+(i+1):""}${x.id===uid?" mine":""}"><span class="n">${i+1}</span><span><b>${esc(x.nick)}${x.id===uid?" (나)":""}</b><small>${x.rc?"RC "+esc(x.rc)+"점 · ":""}한 번에 ${esc(x.first)}/10</small></span><em>${x.pace.toFixed(1)}초</em></div>`).join(""):'<div class="empty">아직 아무도 기록이 없어요.<br>첫 1위의 주인공이 되어 보세요.</div>';
+}
+function renderRankBox(){
+  if(view!=="res"||!race)return;
+  const box=$("rankBox");box.hidden=false;
+  if(race.first<6){box.innerHTML='<p class="sub">기록 무효인 판은 전체 랭킹에 올라가지 않아요.</p>';return}
+  if(dbState==="loading"){box.innerHTML='<p class="sub">전체 랭킹에 연결하는 중…</p>';return}
+  if(dbState==="off"){box.hidden=true;return}
+  if(!st.nick.trim()){box.innerHTML='<p style="font-weight:700;margin-bottom:10px">닉네임을 정하면 전체 랭킹에 올라가요</p><div class="nickrow" style="margin:0"><input class="inp" id="boxNick" maxlength="10" placeholder="닉네임" autocomplete="off"><button id="boxNickSave">등록</button></div>';
+    $("boxNickSave").onclick=()=>{const v=$("boxNick").value.trim();if(v)setNick(v)};return}
+  if(race.rankErr){box.innerHTML='<p class="sub">랭킹 등록 권한이 없어요. 이 페이지에 편집 권한으로 초대받은 사람만 기록을 올릴 수 있어요.</p>';return}
+  const L=board(race.part),mi=L.findIndex(x=>x.id===uid);
+  box.innerHTML=mi>=0?`<p style="font-weight:700">전체 랭킹 <span style="color:var(--blue)">${mi+1}위</span> · ${L.length}명 중</p><p class="sub" style="font-size:14px;margin-top:4px">${race.saved?"이번 기록이 내 최고 기록으로 올라갔어요.":"내 최고 기록 "+L[mi].pace.toFixed(1)+"초가 유지돼요."}</p><button class="ghost" style="margin-top:12px" id="boxGo">전체 랭킹 보기</button>`:'<p class="sub">랭킹에 올리는 중…</p>';
+  const g=$("boxGo");if(g)g.onclick=()=>{rankTab=race.part;$("rankNick").value=st.nick;go("rank");renderRank()};
+}
+async function trySubmit(){
+  if(!race||!race.done||race.submitted||race.first<6||!db||!uid||!st.nick.trim()||dbState!=="on")return;
+  race.submitted=true;
+  const k=KEY[race.part],pace=+(race.fin/N).toFixed(2),cur=rows.find(r=>r.id===uid),old=cur?{...cur.d}:{};
+  const better=!okRec(old[k])||pace<old[k].pace;
+  const doc={nick:st.nick.trim().slice(0,10),rc:st.noScore?0:(+st.score>=5&&+st.score<=495?+st.score:0),p5:okRec(old.p5)?old.p5:null,p7:okRec(old.p7)?old.p7:null,races:(+old.races||0)+1,at:Date.now()};
+  if(better)doc[k]={pace,first:race.first,hints:race.hints,at:Date.now()};
+  try{await db.doc("scores/"+uid).set(doc);race.saved=better}catch(e){race.rankErr=true}
+  renderRankBox();
+}
+async function setNick(v){
+  st.nick=v.trim().slice(0,10);save();
+  if(db&&uid){const cur=rows.find(r=>r.id===uid);if(cur&&cur.d.nick!==st.nick){try{await db.doc("scores/"+uid).set({...cur.d,nick:st.nick})}catch(e){}}}
+  trySubmit();renderRankBox();renderRank();
+}
+
+/* ---------- feedback + admin ---------- */
+const FBC=["버그","기능 제안","문제 오류","기타"];let fbCat=0,isAdmin=false,fbUnsub=null;
+roomP.then(r=>{if(r)$("goMulti").hidden=false});
+function fbSetup(){
+  $("fbCats").innerHTML=FBC.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===fbCat}">${c}</button>`).join("");
+  $("fbMsg").textContent="";
+}
+async function sendFb(){
+  const text=$("fbText").value.trim().slice(0,500);if(!text)return;
+  const m=$("fbMsg");
+  if(!db||!uid){m.textContent="여기서는 피드백을 저장할 수 없어요. 인스타그램 DM으로 보내 주시면 꼭 읽을게요!";return}
+  $("fbSend").disabled=true;
+  try{
+    const ref=db.doc("feedback/"+uid);let items=[];
+    try{const sn=await ref.get();if(sn.exists&&Array.isArray(sn.data().items))items=[...sn.data().items]}catch(e){}
+    items.push({cat:FBC[fbCat],text,at:Date.now(),v:VERSION});
+    await ref.set({nick:st.nick.trim().slice(0,10)||"익명",items:items.slice(-30)});
+    $("fbText").value="";m.textContent="고마워요! 관리자에게 전달됐어요.";
+  }catch(e){m.textContent="여기서는 피드백을 저장할 수 없어요. 인스타그램 DM으로 보내 주시면 꼭 읽을게요!"}
+  $("fbSend").disabled=false;
+}
+function openAdmin(){
+  go("admin");$("adList").innerHTML='<div class="empty">불러오는 중…</div>';
+  if(!db){$("adList").innerHTML='<div class="empty">저장소에 연결할 수 없어요.</div>';return}
+  if(fbUnsub)fbUnsub();
+  fbUnsub=db.collection("feedback").onSnapshot(snap=>{
+    const all=[];snap.docs.forEach(x=>{const d=x.data();if(d&&Array.isArray(d.items))d.items.forEach(it=>all.push({nick:String(d.nick||"익명"),cat:String(it.cat||""),text:String(it.text||""),at:+it.at||0,v:String(it.v||"")}))});
+    all.sort((a,b)=>b.at-a.at);
+    $("adCount").textContent=`피드백 ${all.length}개 · 랭킹 참가 ${rows.length}명`;
+    $("adList").innerHTML=all.length?all.map(f=>`<div class="fbi"><div><b>${esc(f.cat)}</b><span>${esc(f.nick)} · ${new Date(f.at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} · ${esc(f.v)}</span></div><p>${esc(f.text)}</p></div>`).join(""):'<div class="empty">아직 받은 피드백이 없어요.</div>';
+  },()=>{$("adList").innerHTML='<div class="empty">관리자(페이지 소유자)만 볼 수 있어요.</div>'});
+}
+
+/* ---------- admin lock ---------- */
+const PW_SALT="3397f8997bd6785bfa557554404e5964",PW_HASH="2ee6e926fb21271e1f2b02f87acd07c253a2ee60b67c363d0d2b5641c6dda5cc";let vTaps=0,vTimer=0;
+async function checkPw(pw){
+  try{const enc=new TextEncoder(),salt=new Uint8Array(PW_SALT.match(/../g).map(h=>parseInt(h,16)));
+    const key=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);
+    const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:300000,hash:"SHA-256"},key,256);
+    return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("")===PW_HASH}catch(e){return false}
+}
+
+/* ---------- events ---------- */
+$("goRank").onclick=()=>{$("rankNick").value=st.nick;go("rank");renderRank()};
+$("rankTabs").onclick=e=>{const b=e.target.closest("button");if(b){rankTab=+b.dataset.i;renderRank()}};
+$("rankNickSave").onclick=()=>{const v=$("rankNick").value.trim();if(v)setNick(v)};
+$("goSolo").onclick=()=>{soloSetup();go("solo")};
+$("goMulti").onclick=()=>{multiSetup();go("multi")};
+$("soloStart").onclick=solo;
+$("nick").oninput=e=>{st.nick=e.target.value;save();multiCheck()};
+$("score").oninput=e=>{st.score=e.target.value;save();multiCheck()};
+$("noScore").onchange=e=>{st.noScore=e.target.checked;$("score").disabled=st.noScore;save();multiCheck()};
+$("multiGo").onclick=()=>{if($("mCode").hidden)enterLobby("");else enterLobby(String(1000+Math.floor(Math.random()*9000)))};
+$("codeJoin").onclick=()=>{const c=$("codeIn").value.trim();if(/^\d{4}$/.test(c))enterLobby(c)};
+$("codeIn").oninput=multiCheck;
+$("mTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.i==="1";$("mTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("mCode").hidden=!c;$("mMatch").hidden=c;multiCheck()};
+$("goFb").onclick=()=>{fbSetup();go("fb")};
+$("fbCats").onclick=e=>{const b=e.target.closest("button");if(b){fbCat=+b.dataset.i;fbSetup()}};
+$("fbSend").onclick=sendFb;
+$("ver").onclick=()=>{vTaps++;clearTimeout(vTimer);vTimer=setTimeout(()=>vTaps=0,2500);if(vTaps>=5){vTaps=0;$("pw").value="";$("pwErr").textContent="";go("lock")}};
+$("pwGo").onclick=async()=>{$("pwGo").disabled=true;const ok=await checkPw($("pw").value);$("pwGo").disabled=false;$("pw").value="";if(ok)openAdmin();else $("pwErr").textContent="비밀번호가 맞지 않아요"};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("pwGo").click()};
+function chalSetup(){$("cNick").value=st.nick;$("chalErr").textContent="";seg($("cPart"),PART,st.part,i=>{st.part=i;save();chalSetup()})}
+const roomReady=()=>room?Promise.resolve(room):Promise.race([roomP,new Promise(r=>setTimeout(()=>r(null),5000))]);
+$("goChal").onclick=()=>{chalSetup();go("chal")};
+$("cNick").oninput=e=>{st.nick=e.target.value.slice(0,10);save()};
+$("roomMake").onclick=async()=>{
+  if(!st.nick.trim()){$("chalErr").textContent="닉네임을 먼저 적어 주세요";$("cNick").focus();return}
+  $("roomMake").disabled=true;$("roomMake").textContent="방 만드는 중…";
+  const r=await roomReady();$("roomMake").disabled=false;$("roomMake").textContent="방 만들기";
+  if(r){room=r;enterLobby(String(1000+Math.floor(Math.random()*9000)));return}
+  $("chalErr").textContent="지금은 실시간 방을 열 수 없어 내가 먼저 달려요. 끝나면 대결 코드가 나와요!";
+  setTimeout(()=>{if(view==="chal"){st.lv=1;solo()}},1600);
+};
+$("chalGo").onclick=()=>{
+  const t=$("chalIn").value.replace(/[\s-]/g,"");
+  if(!st.nick.trim()){$("chalErr").textContent="닉네임을 먼저 적어 주세요";$("cNick").focus();return}
+  if(/^\d{4}$/.test(t)){enterLobby(t);return}
+  const c=parseCode(t);if(c){challenge(c);return}
+  $("chalErr").textContent="코드를 다시 확인해 주세요";
+};
+$("ver").textContent=VERSION;
+$("lobStart").onclick=hostStart;
+$("lobCopy").onclick=()=>{const t=`[RC 레이스] 같이 한 판 붙자! 🏁\n방 코드: ${code}\n(인스타 프로필 링크 → ‘친구랑 대결’ → 코드로 입장)`;try{navigator.clipboard.writeText(t).then(()=>$("lobCopy").textContent="복사됐어요! 카톡에 붙여넣기 하세요",()=>{})}catch(e){}};
+$("lobBots").onclick=()=>{if(code){leaveLobby();code="";st.lv=1;solo()}else botsForBand()};
+$("hintBtn").onclick=showHint;
+$("ops").onclick=e=>{const b=e.target.closest("button");if(b)answer(b)};
+$("resHome").onclick=()=>{leaveLobby();race=null;go("home")};
+$("resAgain").onclick=()=>{if(race&&race.kind==="chal"){challenge(race.chal)}else if(race&&race.multi){enterLobby(code)}else if(race&&race.racers[1]&&race.racers[1].name.startsWith("같은 점수대"))botsForBand();else solo()};
+$("back").onclick=()=>{
+  if(view==="race"&&race&&race.running){race.running=false;race.done=true;cancelAnimationFrame(raf)}
+  if(view==="lobby"||(race&&race.multi))leaveLobby();
+  race=null;cancelAnimationFrame(raf);go("home");
+};
+document.addEventListener("keydown",e=>{if(view==="race"&&"1234".includes(e.key)&&e.key.length===1){const b=$("ops").querySelectorAll("button")[+e.key-1];if(b)answer(b)}});
+go("home");
+}
+</script>
+</body>
+</html>
