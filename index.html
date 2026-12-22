@@ -694,7 +694,7 @@ const P7C=[
 ["m","When will customers be unable to visit the bakery?",["Between June 29 and July 4","On June 28","On weekends","After July 5"],"6월 28일까지 영업, 7월 5일 새 매장 오픈 → 그 사이는 휴업","두 날짜 사이의 빈 기간을 생각하세요.",2]
 ].map(([k,q,o,e,h,d])=>[q,o,e,PSC[k],h,d]);
 P7C.forEach(x=>P7.push(x));
-const DIFF=[{n:"하",d:"빈칸 앞뒤만 보면 끝"},{n:"중",d:"문법을 알아야 풀림"},{n:"상",d:"어휘·고급 문법"},{n:"최상",d:"해석·함정 문제"}];
+const DIFF=[{n:"하"},{n:"중"},{n:"상"},{n:"최상"}];
 function pickBank(part,diff,r){const b=PART[part].bank,out=[];const order=[0,1,-1,2,-2,3,-3].map(o=>diff+o).filter(d=>d>=0&&d<=3);for(const d of order){if(out.length>=N)break;out.push(...shuf(b.filter(q=>(q[5]||0)===d),r))}return out.slice(0,N)}
 
 const PART=[{n:"Part 5",d:`단문 빈칸 · ${P5.length}문제`,bank:P5,m:1},{n:"Part 7",d:`짧은 독해 · ${P7.length}문제`,bank:P7,m:2.5}];
@@ -737,12 +737,12 @@ function homeStats(){
   $("sAcc").textContent=st.count?Math.round(100*st.right/st.count)+"%":"–";
 }
 function segP(el,cur,fn){
-  el.innerHTML=PART.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${esc(x.n)}<small>${i?"독해":"빈칸"} · ${x.bank.length}문제</small></button>`).join("");
+  el.innerHTML=PART.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${esc(x.n)}<small>${i?"독해":"빈칸"}</small></button>`).join("");
   el.style.setProperty("--n",PART.length);el.style.setProperty("--x",Math.max(0,cur));
   el.onclick=e=>{const b=e.target.closest("button");if(b){el.style.setProperty("--x",+b.dataset.i);setTimeout(()=>fn(+b.dataset.i),0)}};
 }
 function seg(el,items,cur,fn){
-  el.innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span></button>`).join("");
+  el.innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}"><b>${esc(x.n)}</b>${x.d?`<span>${esc(x.d)}</span>`:""}</button>`).join("");
   el.onclick=e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)};
 }
 function soloSetup(){
