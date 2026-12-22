@@ -177,7 +177,7 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
 .seg.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg button{background:var(--card);border-radius:16px;padding:14px;text-align:left;border:2px solid transparent;min-height:56px}
 .seg button b{display:block;font-weight:700}
-.seg button span{font-size:13px;color:var(--sub)}
+.seg button span{font-size:13px;color:var(--sub);white-space:pre-line;line-height:1.45}
 .seg button[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
 .seg button[aria-pressed=true] b{color:var(--blue)}
 .inp{width:100%;min-height:56px;border-radius:16px;border:2px solid transparent;background:var(--card);padding:0 16px;font-size:18px;font-weight:600}
@@ -708,7 +708,7 @@ const P7C=[
 ["m","When will customers be unable to visit the bakery?",["Between June 29 and July 4","On June 28","On weekends","After July 5"],"6월 28일까지 영업, 7월 5일 새 매장 오픈 → 그 사이는 휴업","두 날짜 사이의 빈 기간을 생각하세요.",2]
 ].map(([k,q,o,e,h,d])=>[q,o,e,PSC[k],h,d]);
 P7C.forEach(x=>P7.push(x));
-const DIFF=[{n:"하"},{n:"중"},{n:"상"},{n:"최상"}];
+const DIFF=[{n:"하",d:"600점 목표\n빈칸 앞뒤만 보면 끝"},{n:"중",d:"700점 목표\n문법 알면 풀려요"},{n:"상",d:"800점 목표\n단어 뜻까지 알아야 해요"},{n:"최상",d:"900점 목표\n끝까지 해석해야 풀려요"}];
 function pickBank(part,diff,r){const b=PART[part].bank,out=[];const order=[0,1,-1,2,-2,3,-3].map(o=>diff+o).filter(d=>d>=0&&d<=3);for(const d of order){if(out.length>=N)break;out.push(...shuf(b.filter(q=>(q[5]||0)===d),r))}return out.slice(0,N)}
 
 const PART=[{n:"Part 5",d:`단문 빈칸 · ${P5.length}문제`,bank:P5,m:1},{n:"Part 7",d:`짧은 독해 · ${P7.length}문제`,bank:P7,m:2.5}];
