@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .back svg{width:24px;height:24px}
 .chip{font-size:13px;font-weight:600;color:var(--sub);background:var(--card);padding:6px 12px;border-radius:999px}
 </style>
-<div class="top">
+<div class="top" id="hdr">
   <button class="back" id="back" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="logo" id="logo"><b>RC</b> 레이스</div>
   <span class="chip" id="topchip">Part 5 · 7</span>
@@ -358,10 +358,10 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
     <div><small>정답</small><b id="resFirst">–</b></div>
     <div><small>총 시간</small><b id="resTime">–</b></div>
   </div>
-  <div class="card chal" id="chalBox" hidden></div>
-  <div class="card" id="rankBox" hidden></div>
-  <div class="card board" id="board"></div>
-  <div class="card rev" id="rev"></div>
+  <div class="card chal reveal" id="chalBox" hidden></div>
+  <div class="card reveal" id="rankBox" hidden></div>
+  <div class="card board reveal" id="board"></div>
+  <div class="card rev reveal" id="rev"></div>
   <div class="btns"><button class="ghost" id="resHome">처음으로</button><button class="cta" id="resAgain">한 판 더</button></div>
 </section>
 
@@ -433,7 +433,34 @@ button:not(:disabled):active{transform:scale(.97)}
 .nnav span{font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
 .nv .btns{display:grid;gap:8px}
 </style>
+<style>
+/* touch & motion v2 */
+button{position:relative}
+.ripw{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes tapOk{0%{transform:scale(1)}35%{transform:scale(.96)}70%{transform:scale(1.025)}100%{transform:scale(1)}}
+.pop{animation:popIn .42s cubic-bezier(.2,.8,.2,1)}
+.bump{display:inline-block;animation:bump .35s ease-out}
+.ops button.tapok{animation:tapOk .38s ease-out}
+.knob{transition:left .5s cubic-bezier(.34,1.56,.64,1)!important}
+.ln.me .knob.go{animation:bump .4s ease-out}
+.app>.top{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px 8px;padding:0 16px;transition:box-shadow .25s}
+.app>.top.sh{box-shadow:0 6px 16px #0000000f}
+.tabs{position:relative}
+.tabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--blue);border-radius:11px;transform:translateX(calc(var(--x,0) * 100%));transition:transform .34s cubic-bezier(.34,1.3,.64,1)}
+.tabs button{z-index:1;background:transparent!important;transition:color .25s}
+.seg button[aria-pressed=true]{animation:tapOk .34s ease-out}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.reveal.shown{opacity:1;transform:none}
+.sheet.drag{transition:none}
+.edge-hint{position:fixed;left:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:0 18px 18px 0;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;z-index:45;transform:translateX(-36px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.rip{display:none}}
+</style>
 </div>
+<div class="edge-hint" id="edgeHint">‹</div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-hidden="true" aria-labelledby="sheetH"><div class="grab"></div><h3 id="sheetH">문법 힌트</h3><p id="sheetTxt"></p><button class="cta" id="sheetOk">알겠어요</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -741,8 +768,8 @@ function startRace(){
   $("qPart").textContent=PART[race.part].n;$("qNo").textContent="";$("qText").textContent="";$("qPsg").textContent="";$("ops").innerHTML="";
   $("rTime").textContent="0.0";$("rCount").textContent=`0 / ${N} 정답`;
   const ov=$("over");ov.hidden=false;ov.classList.remove("pen");$("overTxt").textContent="곧 시작해요";
-  let c=3;$("overNum").textContent=c;
-  const R=race,iv=setInterval(()=>{if(race!==R){clearInterval(iv);return}c--;if(c>0){$("overNum").textContent=c;return}
+  let c=3;$("overNum").textContent=c;pop($("overNum"));
+  const R=race,iv=setInterval(()=>{if(race!==R){clearInterval(iv);return}c--;if(c>0){$("overNum").textContent=c;pop($("overNum"));return}
     clearInterval(iv);ov.hidden=true;race.running=true;race.t0=performance.now();race.lt=0;showQ();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},800);
   pushPresence();
 }
@@ -757,14 +784,14 @@ function showQ(){
 }
 function answer(btn){
   if(!race||!race.running||race.lock)return;race.lock=true;
-  const q=race.cur,a=+btn.dataset.a;resolveQ(q,a===0,a,(performance.now()-q.st)/1000,btn);
+  const q=race.cur,a=+btn.dataset.a;buzz(8);if(a===0){btn.classList.add("tapok")}resolveQ(q,a===0,a,(performance.now()-q.st)/1000,btn);
 }
 function resolveQ(q,ok,a,took,btn){
   closeSheet();const R=race;
   $("ops").querySelectorAll("button").forEach(b=>{b.disabled=true;if(+b.dataset.a===0&&ok){b.classList.add("ok");b.insertAdjacentHTML("beforeend",'<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')}});
   const to=a==null;
   race.log.push({q:q.q,pick:to?"시간 초과":q.opts.find(o=>o.i===a).t,ans:q.ans,e:q.e,ok,took,hint:!!q.hinted,to});st.count++;if(ok)st.right++;save();
-  if(ok){race.right++;race.first=race.right;if(race.kind==="note")removeWrong(q.q)}
+  if(ok){race.right++;race.first=race.right;setTimeout(()=>{bumpEl($("rCount"));const me=race&&race.racers.findIndex(x=>x.me);const k=me>=0&&$("kn"+me);if(k){k.classList.remove("go");void k.offsetWidth;k.classList.add("go")}},30);if(race.kind==="note")removeWrong(q.q)}
   else{addWrong(q.q,race.part);if(btn){btn.classList.add("no");shake(btn)}buzz(70);toast(to?"시간 초과 · 오답노트에 저장":"오답 · 오답노트에 저장",true)}
   race.ans++;
   $("rCount").textContent=`${race.right} / ${N} 정답`;pushPresence();
@@ -808,7 +835,7 @@ function finish(){
   const witem=x=>`<div class="ri"><p class="q en">${esc(x.q)}</p><span class="x">${x.to?"시간 초과":"내 답 "+esc(x.pick)}</span>${x.hint?' · <span class="e">힌트 사용</span>':""}</div>`;
   $("rev").innerHTML=(wrong.length?`<h3>틀린 문제 ${wrong.length}개</h3><p class="e" style="padding:0 12px 8px;font-size:14px">정답과 해설은 오답노트에서 직접 확인해 보세요.</p>`+wrong.map(witem).join("")+`<div style="padding:8px 4px 0"><button class="ghost" id="revNote">오답노트에서 다시 보기</button></div>`:`<h3>한 번도 안 틀렸어요</h3>`)+(slow.length?`<h3>맞혔지만 오래 걸린 문제</h3>`+slow.map(x=>item(x,0)).join(""):"");
   const R=race;
-  setTimeout(()=>{if(race!==R)return;go("res");const rn=$("revNote");if(rn)rn.onclick=()=>{noteTab=0;noteIdx=0;go("note");renderNote()};renderBoard();renderChalBox();renderRankBox();trySubmit();
+  setTimeout(()=>{if(race!==R)return;go("res");pop($("resBig"));revealAll();const rn=$("revNote");if(rn)rn.onclick=()=>{noteTab=0;noteIdx=0;go("note");renderNote()};renderBoard();renderChalBox();renderRankBox();trySubmit();
     countUp($("resPace"),pace,v=>fmt(v));countUp($("resFirst"),race.first,v=>`${Math.round(v)}/${N}`);countUp($("resTime"),race.fin,v=>fmt(v));
     const s=standings(),win=!cheat&&(race.pb||(race.kind==="chal"?chalWin():s[0]&&s[0].me));
     if(win)setTimeout(confetti,250);
@@ -1116,6 +1143,32 @@ function updateHome(){
   const n=wrongList().length;$("noteBadge").textContent=n;$("noteBadge").hidden=!n;
   $("coach").hidden=!!st.seen;
 }
+
+/* ---------- touch & motion v2 ---------- */
+function pop(el){if(!el||RM())return;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+function bumpEl(el){if(!el||RM())return;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+let revIO=null;
+function revealAll(){const els=[...document.querySelectorAll("#v-res .reveal")];els.forEach(e=>e.classList.remove("shown"));
+  if(RM()||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("shown"));return}
+  if(revIO)revIO.disconnect();revIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("shown");revIO.unobserve(en.target)}}),{threshold:.12});
+  els.forEach((e,i)=>{e.style.transitionDelay=(i*70)+"ms";revIO.observe(e)})}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b||b.disabled||RM())return;
+  let w=b.querySelector(":scope>.ripw");if(!w){w=document.createElement("span");w.className="ripw";b.appendChild(w)}
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="rip";
+  sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;w.appendChild(sp);setTimeout(()=>sp.remove(),600)},{passive:true});
+addEventListener("scroll",()=>$("hdr").classList.toggle("sh",scrollY>6),{passive:true});
+const tabMO=new MutationObserver(()=>document.querySelectorAll(".tabs").forEach(t=>{const bs=[...t.querySelectorAll("button")];const i=bs.findIndex(b=>b.getAttribute("aria-pressed")==="true");t.style.setProperty("--x",Math.max(0,i))}));
+tabMO.observe(document.body,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
+/* edge swipe back */
+let sx=null,sy=0;
+addEventListener("touchstart",e=>{const t=e.touches[0];sx=(t.clientX<28&&view!=="home"&&view!=="race")?t.clientX:null;sy=t.clientY},{passive:true});
+addEventListener("touchmove",e=>{if(sx==null)return;const dx=e.touches[0].clientX-sx;$("edgeHint").style.transform=`translateX(${Math.min(0,-36+dx*.5)}px)`},{passive:true});
+addEventListener("touchend",e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);$("edgeHint").style.transform="";if(dx>80&&dy<60&&!$("back").hidden)$("back").click();sx=null},{passive:true});
+/* drag hint sheet down to close */
+let shY=null;
+$("sheet").addEventListener("touchstart",e=>{shY=e.touches[0].clientY;$("sheet").classList.add("drag")},{passive:true});
+$("sheet").addEventListener("touchmove",e=>{if(shY==null)return;const d=Math.max(0,e.touches[0].clientY-shY);$("sheet").style.transform=`translateY(${d}px)`},{passive:true});
+$("sheet").addEventListener("touchend",e=>{if(shY==null)return;const d=e.changedTouches[0].clientY-shY;$("sheet").classList.remove("drag");$("sheet").style.transform="";if(d>70)closeSheet();shY=null},{passive:true});
 
 /* ---------- events ---------- */
 $("goRank").onclick=()=>{$("rankNick").value=st.nick;go("rank");renderRank()};
