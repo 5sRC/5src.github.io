@@ -415,6 +415,17 @@ button:not(:disabled):active{transform:scale(.97)}
 .nc .ex{font-size:15px;line-height:1.6;color:var(--blue);font-weight:600;margin-bottom:6px}
 .nc .hn{font-size:14px;line-height:1.6;color:var(--sub);margin-bottom:16px}
 .nc .done{min-height:44px;padding:0 16px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px}
+.nc .blank{display:inline-block;min-width:64px;border-bottom:2px solid var(--sub);color:transparent;line-height:1.2}
+.nc .blank.on{color:var(--blue);border-color:var(--blue);font-weight:700}
+.nops{display:grid;gap:6px;margin-bottom:12px}
+.nop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px;border:2px solid transparent;transition:background-color .25s,border-color .25s}
+.nop i{flex:none;width:24px;height:24px;border-radius:8px;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:var(--sub)}
+.nop.on{background:var(--ok2);border-color:var(--ok)}
+.nop.on i{background:var(--ok);color:#fff}
+.rvb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.rv{min-height:46px;border-radius:12px;background:var(--blue2);color:var(--blue);font-weight:700;font-size:15px}
+.rv:disabled{opacity:.6}
+.nc .exb{background:var(--blue2);border-radius:12px;padding:12px;margin-bottom:12px}
 .burst{position:absolute;left:50%;top:45%;width:96px;height:96px;margin:-48px 0 0 -48px;fill:var(--red);pointer-events:none;animation:burst .7s ease-out forwards}
 @keyframes burst{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.15);opacity:.95}60%{transform:scale(1);opacity:.9}100%{transform:scale(1.3);opacity:0}}
 .nnav{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}
@@ -750,11 +761,11 @@ function answer(btn){
 }
 function resolveQ(q,ok,a,took,btn){
   closeSheet();const R=race;
-  $("ops").querySelectorAll("button").forEach(b=>{b.disabled=true;if(+b.dataset.a===0){b.classList.add("ok");if(ok)b.insertAdjacentHTML("beforeend",'<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')}});
+  $("ops").querySelectorAll("button").forEach(b=>{b.disabled=true;if(+b.dataset.a===0&&ok){b.classList.add("ok");b.insertAdjacentHTML("beforeend",'<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')}});
   const to=a==null;
   race.log.push({q:q.q,pick:to?"시간 초과":q.opts.find(o=>o.i===a).t,ans:q.ans,e:q.e,ok,took,hint:!!q.hinted,to});st.count++;if(ok)st.right++;save();
   if(ok){race.right++;race.first=race.right;if(race.kind==="note")removeWrong(q.q)}
-  else{addWrong(q.q,race.part);if(btn){btn.classList.add("no");shake(btn)}buzz(70);toast(to?"시간 초과":"오답",true)}
+  else{addWrong(q.q,race.part);if(btn){btn.classList.add("no");shake(btn)}buzz(70);toast(to?"시간 초과 · 오답노트에 저장":"오답 · 오답노트에 저장",true)}
   race.ans++;
   $("rCount").textContent=`${race.right} / ${N} 정답`;pushPresence();
   setTimeout(()=>{if(race!==R)return;if(race.ans>=N)finish();else showQ()},ok?380:950);
@@ -794,9 +805,10 @@ function finish(){
   $("resTip").textContent=cheat?"정답이 6개 미만이라 기록에서 제외돼요.":tos?`시간 초과 ${tos}문제. 모르면 빨리 찍고 넘어가는 것도 실력이에요.`:race.pb?"새 최고 기록이에요!":race.right<8?"시간 안에는 풀었어요. 이제 정확도를 올려 보세요.":"좋아요. 속도나 난이도를 한 단계 올려 보세요.";
   const wrong=race.log.filter(x=>!x.ok),slow=race.log.filter(x=>x.ok).sort((a,b)=>b.took-a.took).slice(0,2);
   const item=(x,w)=>`<div class="ri"><p class="q en">${esc(x.q)}</p>${w?`<span class="x">${x.to?"시간 초과":"내 답 "+esc(x.pick)}</span> · `:""}<span class="o">정답 ${esc(x.ans)}</span>${w?"":` · ${x.took.toFixed(1)}초`}${x.hint?' · <span class="e">힌트 사용</span>':""}<p class="e">${esc(x.e)}</p></div>`;
-  $("rev").innerHTML=(wrong.length?`<h3>틀린 문제 ${wrong.length}개</h3>`+wrong.map(x=>item(x,1)).join(""):`<h3>한 번도 안 틀렸어요</h3>`)+(slow.length?`<h3>맞혔지만 오래 걸린 문제</h3>`+slow.map(x=>item(x,0)).join(""):"");
+  const witem=x=>`<div class="ri"><p class="q en">${esc(x.q)}</p><span class="x">${x.to?"시간 초과":"내 답 "+esc(x.pick)}</span>${x.hint?' · <span class="e">힌트 사용</span>':""}</div>`;
+  $("rev").innerHTML=(wrong.length?`<h3>틀린 문제 ${wrong.length}개</h3><p class="e" style="padding:0 12px 8px;font-size:14px">정답과 해설은 오답노트에서 직접 확인해 보세요.</p>`+wrong.map(witem).join("")+`<div style="padding:8px 4px 0"><button class="ghost" id="revNote">오답노트에서 다시 보기</button></div>`:`<h3>한 번도 안 틀렸어요</h3>`)+(slow.length?`<h3>맞혔지만 오래 걸린 문제</h3>`+slow.map(x=>item(x,0)).join(""):"");
   const R=race;
-  setTimeout(()=>{if(race!==R)return;go("res");renderBoard();renderChalBox();renderRankBox();trySubmit();
+  setTimeout(()=>{if(race!==R)return;go("res");const rn=$("revNote");if(rn)rn.onclick=()=>{noteTab=0;noteIdx=0;go("note");renderNote()};renderBoard();renderChalBox();renderRankBox();trySubmit();
     countUp($("resPace"),pace,v=>fmt(v));countUp($("resFirst"),race.first,v=>`${Math.round(v)}/${N}`);countUp($("resTime"),race.fin,v=>fmt(v));
     const s=standings(),win=!cheat&&(race.pb||(race.kind==="chal"?chalWin():s[0]&&s[0].me));
     if(win)setTimeout(confetti,250);
@@ -1083,8 +1095,9 @@ function renderNote(){
   const L=noteItems();
   $("noteSub").textContent=noteTab===0?`${L.length}문제 · 옆으로 넘겨 복습, 두 번 탭하면 ♥ 저장`:`♥ 저장한 문제 ${L.length}개`;
   if(!L.length){$("cards").innerHTML=`<div class="nc"><div class="empty">${noteTab===0?"아직 틀린 문제가 없어요.<br>레이스에서 틀린 문제는 여기에 자동으로 모여요.":"카드를 두 번 탭하면 여기에 저장돼요."}</div></div>`;$("nnav").hidden=true;$("noteRetry").hidden=true;return}
-  $("cards").innerHTML=L.map((w,i)=>{const {q,part}=QIDX.get(w.k);const ans=q[1][0];const qq=esc(q[0]).replace("-------",`<u>${esc(ans)}</u>`);
-    return `<div class="nc" data-k="${esc(w.k)}" data-i="${i}"><div class="top"><span>${PART[part].n} · ${i+1}</span><button class="heart${isFav(w.k)?" on":""}" aria-label="저장">${HEART}</button></div>${q[3]?`<div class="pp en">${esc(q[3])}</div>`:""}<p class="qq en">${qq}</p>${q[3]?`<p class="ex">정답: ${esc(ans)}</p>`:""}<p class="ex">${esc(q[2])}</p><p class="hn">힌트 · ${esc(q[4]||"")}</p>${noteTab===0?'<button class="done">외웠어요 · 목록에서 빼기</button>':""}</div>`}).join("");
+  $("cards").innerHTML=L.map((w,i)=>{const {q,part}=QIDX.get(w.k);const opts=shuf(q[1].map((t,j)=>({t,j})),rng([...w.k].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)));
+    const qq=esc(q[0]).replace("-------",'<span class="blank">______</span>');
+    return `<div class="nc" data-k="${esc(w.k)}" data-i="${i}"><div class="top"><span>${PART[part].n} · ${i+1}${q[5]!=null?" · 난이도 "+DIFF[q[5]].n:""}</span><button class="heart${isFav(w.k)?" on":""}" aria-label="저장">${HEART}</button></div>${q[3]?`<div class="pp en">${esc(q[3])}</div>`:""}<p class="qq en">${qq}</p><div class="nops en">${opts.map((o,k)=>`<div class="nop" data-ok="${o.j===0?1:0}"><i>${"ABCD"[k]}</i>${esc(o.t)}</div>`).join("")}</div><p class="hn">힌트 · ${esc(q[4]||"")}</p><div class="rvb"><button class="rv" data-r="ans">정답 보기</button><button class="rv" data-r="exp">해설 보기</button></div><p class="ex exb" hidden>${esc(q[2])}</p>${noteTab===0?'<button class="done">외웠어요 · 목록에서 빼기</button>':""}</div>`}).join("");
   $("nnav").hidden=false;noteIdx=Math.min(noteIdx,L.length-1);$("nCount").textContent=`${noteIdx+1} / ${L.length}`;
   requestAnimationFrame(()=>{const c=$("cards").children[noteIdx];if(c)$("cards").scrollTo({left:c.offsetLeft-$("cards").offsetLeft,behavior:"instant"})});
   const w5=wrongList().filter(w=>w.part===0).length,w7=wrongList().filter(w=>w.part===1).length;
@@ -1120,6 +1133,10 @@ let lastTap=0,lastK="";
 function favFx(card,k){const on=toggleFav(k);const h=card.querySelector(".heart");if(h)h.classList.toggle("on",on);if(on&&!RM()){card.insertAdjacentHTML("beforeend",'<svg class="burst" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9.2-8.6C1.3 8.6 3 5 6.4 5c2 0 3.6 1.2 4.6 2.8C12 6.2 13.6 5 15.6 5 19 5 20.7 8.6 19.2 11.4 17 15.5 12 20 12 20z"/></svg>');setTimeout(()=>card.querySelector(".burst")?.remove(),750)}toast(on?"♥ 저장했어요":"저장을 취소했어요");if(noteTab===1&&!on)renderNote()}
 $("cards").addEventListener("click",e=>{const card=e.target.closest(".nc[data-k]");if(!card)return;const k=card.dataset.k;
   if(e.target.closest(".heart")){favFx(card,k);return}
+  const rv=e.target.closest(".rv");if(rv){const {q}=QIDX.get(k);
+    if(rv.dataset.r==="ans"){card.querySelectorAll('.nop[data-ok="1"]').forEach(n=>n.classList.add("on"));const bl=card.querySelector(".blank");if(bl){bl.textContent=q[1][0];bl.classList.add("on")}rv.textContent="정답 확인 ✓"}
+    else{const ex=card.querySelector(".exb");ex.hidden=false;ex.classList.add("vin");rv.textContent="해설 확인 ✓"}
+    rv.disabled=true;return}
   if(e.target.closest(".done")){removeWrong(k);toast("목록에서 뺐어요");renderNote();updateHome();return}
   const t=Date.now();if(t-lastTap<320&&lastK===k){lastTap=0;favFx(card,k)}else{lastTap=t;lastK=k}});
 document.addEventListener("keydown",e=>{if(view==="note"&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))goCard(e.key==="ArrowLeft"?-1:1)});
