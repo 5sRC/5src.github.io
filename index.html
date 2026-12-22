@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   <div class="hero">
     <div class="streak" id="streak" hidden></div>
     <h1>토익 RC,<br><em>시간 안에</em> 끝내는 연습</h1>
-    <p class="sub">넌 할 수 있어!</p>
+    <p class="sub" id="heroSub">넌 할 수 있어!</p>
   </div>
   <div class="mode">
     <button id="goSolo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span><b>혼자 하기</b><span>난이도별 페이스메이커와 경주</span></span><i>›</i><span class="coach" id="coach" hidden>여기 눌러서 시작!</span></button>
@@ -136,7 +136,7 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
 <section id="v-chal" class="setup" hidden>
   <h2>친구랑 대결</h2>
   <div class="field"><label for="cNick">닉네임</label><input class="inp" id="cNick" maxlength="10" placeholder="예: 토익정복" autocomplete="off"></div>
-  <div class="field"><p>파트</p><div class="seg" id="cPart"></div></div>
+  <div class="field"><p>파트</p><div class="segc" id="cPart"></div></div>
   <button class="cta" id="roomMake">방 만들기</button>
   <p class="band" style="text-align:center;margin:10px 0 22px">방을 만들면 코드가 생겨요. 카톡으로 코드만 보내면 끝!</p>
   <div class="field"><label for="chalIn">친구에게 받은 코드로 입장</label><div class="nickrow"><input class="inp codeinp" id="chalIn" inputmode="numeric" maxlength="16" placeholder="코드 입력" autocomplete="off"><button id="chalGo">입장</button></div><p class="err" id="chalErr" aria-live="polite"></p></div>
@@ -176,7 +176,7 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
 </style>
 <section id="v-solo" class="setup" hidden>
   <h2>혼자 하기</h2>
-  <div class="field"><p>파트</p><div class="seg" id="soloPart"></div></div>
+  <div class="field"><p>파트</p><div class="segc" id="soloPart"></div></div>
   <div class="field"><p>속도 · 문항당 제한 시간</p><div class="seg four" id="soloLv"></div></div>
   <div class="field" id="diffField" hidden><p>문제 난이도</p><div class="seg four" id="soloDiff"></div></div>
   <div class="bottom"><button class="cta" id="soloStart">출발하기</button></div>
@@ -191,7 +191,7 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
     <label class="check"><input type="checkbox" id="noScore">아직 RC 점수가 없어요 (300점 미만 그룹으로)</label>
     <p class="band" id="bandTxt">점수를 입력하면 비슷한 점수대와 매칭돼요.</p></div>
   </div>
-  <div class="field"><p>파트</p><div class="seg" id="multiPart"></div></div>
+  <div class="field"><p>파트</p><div class="segc" id="multiPart"></div></div>
   <div id="mCode" hidden>
     <div class="field"><p>친구가 만든 방에 들어가기</p><div class="nickrow"><input class="inp" id="codeIn" inputmode="numeric" maxlength="4" placeholder="코드 4자리" autocomplete="off"><button id="codeJoin">입장</button></div></div>
     <p class="band">방을 만들면 4자리 코드가 생겨요. 카톡으로 코드만 보내면 돼요. 파트는 방장이 고른 걸로 진행돼요.</p>
@@ -274,7 +274,8 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
   <div class="card lanes" id="lanes"></div>
   <div class="card qc" id="qc">
     <div class="qbar" id="qbar"><i id="qbarI"></i></div>
-    <div class="qmeta"><span id="qPart"></span><span id="qNo"></span></div>
+    <div class="stepdots" id="stepdots"></div>
+    <div class="qmeta"><span id="qPart"></span><span class="qr"><span id="qNo"></span><button class="bmk" id="bmk" aria-label="찜하기"><span class="pill" id="bmkPill">찜했어요</span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z" stroke-linejoin="round"/></svg></button></span></div>
     <div class="psg en" id="qPsg"></div>
     <p class="qt en" id="qText"></p>
     <div class="ops en" id="ops"></div>
@@ -288,9 +289,9 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
 <section id="v-note" class="nv" hidden>
   <h2>오답노트</h2>
   <p class="sub" id="noteSub"></p>
-  <div class="tabs" id="noteTabs"><button data-i="0" aria-pressed="true">틀린 문제</button><button data-i="1" aria-pressed="false">♥ 저장</button></div>
+  <div class="utabs" id="noteTabs"><button data-i="0" aria-pressed="true">틀린 문제</button><button data-i="1" aria-pressed="false">♥ 찜</button><span class="ubar"></span></div>
   <div class="cards" id="cards"></div>
-  <div class="nnav" id="nnav"><button id="nPrev" aria-label="이전">‹</button><span id="nCount"></span><button id="nNext" aria-label="다음">›</button></div>
+  <div class="nnav" id="nnav"><button id="nPrev" aria-label="이전">‹</button><span class="pdots" id="nCount" aria-live="polite"></span><button id="nNext" aria-label="다음">›</button></div>
   <div class="btns"><button class="cta" id="noteRetry" hidden></button></div>
 </section>
 
@@ -322,7 +323,7 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
 </style>
 <section id="v-rank" class="rk-h" hidden>
   <h2>전체 랭킹</h2>
-  <div class="tabs" id="rankTabs"><button data-i="0" aria-pressed="true">Part 5</button><button data-i="1" aria-pressed="false">Part 7</button></div>
+  <div class="utabs" id="rankTabs"><button data-i="0" aria-pressed="true">Part 5</button><button data-i="1" aria-pressed="false">Part 7</button><span class="ubar"></span></div>
   <div class="me-card" id="meCard" hidden></div>
   <div class="nickrow"><input class="inp" id="rankNick" maxlength="10" placeholder="랭킹에 쓸 닉네임" autocomplete="off"><button id="rankNickSave">저장</button></div>
   <div class="lb" id="lb"><div class="empty">랭킹을 불러오는 중…</div></div>
@@ -433,7 +434,45 @@ button:not(:disabled):active{transform:scale(.97)}
 .nnav span{font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
 .nv .btns{display:grid;gap:8px}
 </style>
+<style>
+/* ref UI v2: 단계표시·세그먼트·탭인디케이터·페이지인디케이터·스낵바·찜·버튼로딩·펄스·타자기 */
+.stepdots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:0 0 14px}
+.stepdots i{height:6px;border-radius:9px;background:var(--soft);transition:background-color .3s,transform .3s}
+.stepdots i.cur{background:var(--line);transform:scaleY(1.5)}
+.stepdots i.ok{background:var(--blue)}
+.stepdots i.no{background:var(--red)}
+.segc{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:999px;padding:4px}
+.segc::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n,2));border-radius:999px;background:var(--blue);transform:translateX(calc(var(--x,0) * 100%));transition:transform .3s cubic-bezier(.3,1.2,.5,1)}
+.segc button{position:relative;z-index:1;min-height:46px;border-radius:999px;font-weight:700;font-size:15px;color:var(--sub);transition:color .25s}
+.segc button[aria-pressed=true]{color:#fff}
+.segc small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:-2px}
+.utabs{position:relative;display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);margin-bottom:14px}
+.utabs button{min-height:46px;font-weight:700;font-size:16px;color:var(--sub);transition:color .25s}
+.utabs button[aria-pressed=true]{color:var(--ink)}
+.utabs .ubar{position:absolute;left:0;bottom:-2px;width:50%;height:3px;border-radius:3px;background:var(--blue);transform:translateX(calc(var(--x,0) * 100%));transition:transform .3s cubic-bezier(.3,1.2,.5,1)}
+.pdots{display:flex;gap:6px;align-items:center;justify-content:center}
+.pdots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:width .3s,background-color .3s}
+.pdots i.on{width:22px;background:var(--blue)}
+.snack{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:51;display:flex;align-items:center;gap:16px;background:light-dark(#191f28,#f2f3f5);color:light-dark(#fff,#191f28);font-size:15px;font-weight:600;padding:8px 8px 8px 20px;border-radius:16px;box-shadow:0 8px 24px #0003;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.snack.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.snack button{min-height:40px;padding:0 12px;border-radius:10px;color:#4c9aff;font-weight:800;font-size:15px}
+.qr{display:flex;align-items:center;gap:4px}
+.bmk{position:relative;width:40px;height:40px;margin:-12px -10px -12px 0;display:grid;place-items:center;border-radius:12px}
+.bmk svg{width:24px;height:24px;fill:none;stroke:var(--sub);stroke-width:2;transition:fill .2s,stroke .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bmk.on svg{fill:var(--blue);stroke:var(--blue);transform:scale(1.15)}
+.bmk .pill{position:absolute;right:0;top:40px;z-index:3;background:var(--blue2);color:var(--blue);font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s;pointer-events:none}
+.bmk .pill.on{opacity:1;transform:none}
+.qmeta{align-items:center}
+.spin{display:inline-block;width:18px;height:18px;border:2.5px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spinr .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.pulse{animation:pulseR 1.8s ease-out infinite}
+@keyframes pulseR{0%{box-shadow:0 0 0 0 #3182f655}70%{box-shadow:0 0 0 14px #3182f600}100%{box-shadow:0 0 0 0 #3182f600}}
+.tw::after{content:"";display:inline-block;width:2px;height:1.05em;background:currentColor;margin-left:2px;vertical-align:-2px;animation:blink .8s step-end infinite}
+.tw.done::after{animation:blink .8s step-end 3 forwards;opacity:0}
+@keyframes blink{50%{opacity:0}}
+</style>
 </div>
+<div class="snack" id="snack" role="status"><span id="snackTxt"></span><button id="snackBtn">되돌리기</button></div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-hidden="true" aria-labelledby="sheetH"><div class="grab"></div><h3 id="sheetH">문법 힌트</h3><p id="sheetTxt"></p><button class="cta" id="sheetOk">알겠어요</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -697,19 +736,24 @@ function homeStats(){
   $("sCount").textContent=st.count;
   $("sAcc").textContent=st.count?Math.round(100*st.right/st.count)+"%":"–";
 }
+function segP(el,cur,fn){
+  el.innerHTML=PART.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${esc(x.n)}<small>${i?"독해":"빈칸"} · ${x.bank.length}문제</small></button>`).join("");
+  el.style.setProperty("--n",PART.length);el.style.setProperty("--x",Math.max(0,cur));
+  el.onclick=e=>{const b=e.target.closest("button");if(b){el.style.setProperty("--x",+b.dataset.i);setTimeout(()=>fn(+b.dataset.i),0)}};
+}
 function seg(el,items,cur,fn){
   el.innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span></button>`).join("");
   el.onclick=e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)};
 }
 function soloSetup(){
-  seg($("soloPart"),PART,st.part,i=>{st.part=i;save();soloSetup()});
+  segP($("soloPart"),st.part,i=>{st.part=i;save();soloSetup()});
   seg($("soloLv"),LV.map(l=>({n:l.n,d:"문항당 "+Math.round(l.s*PART[st.part].m)+"초"})),st.lv,i=>{st.lv=i;save();const f=$("diffField"),was=f.hidden;soloSetup();if(was){f.hidden=false;f.classList.add("vin");setTimeout(()=>f.scrollIntoView({behavior:RM()?"auto":"smooth",block:"center"}),60)}});
   if(st.diff!=null)$("diffField").hidden=false;
   seg($("soloDiff"),DIFF,st.diff??-1,i=>{st.diff=i;save();soloSetup()});
 }
 function multiSetup(){
   $("nick").value=st.nick;$("score").value=st.score;$("noScore").checked=st.noScore;$("score").disabled=st.noScore;
-  seg($("multiPart"),PART,st.part,i=>{st.part=i;save();multiSetup()});
+  segP($("multiPart"),st.part,i=>{st.part=i;save();multiSetup()});
   multiCheck();
 }
 function myBand(){if(st.noScore)return 0;const s=+st.score;return s>=5&&s<=495?bandOf(s):-1}
@@ -753,6 +797,8 @@ function showQ(){
   $("ops").innerHTML=q.opts.map((o,k)=>`<button class="in" style="animation-delay:${k*45}ms" data-a="${o.i}"><i>${"ABCD"[k]}</i><span>${esc(o.t)}</span></button>`).join("");
   $("hintBox").hidden=true;$("hintBtn").hidden=false;$("hintBtn").textContent="문법 힌트 보기";closeSheet();
   $("qbarI").style.transform="scaleX(1)";$("qbar").classList.remove("late");
+  $("stepdots").innerHTML=race.log.map(x=>`<i class="${x.ok?"ok":"no"}"></i>`).join("")+'<i class="cur"></i>'+"<i></i>".repeat(Math.max(0,N-race.log.length-1));
+  $("bmk").classList.toggle("on",isFav(q.q));$("bmkPill").classList.remove("on");
   race.lock=false;q.st=performance.now();
 }
 function answer(btn){
@@ -767,6 +813,7 @@ function resolveQ(q,ok,a,took,btn){
   if(ok){race.right++;race.first=race.right;if(race.kind==="note")removeWrong(q.q)}
   else{addWrong(q.q,race.part);if(btn){btn.classList.add("no");shake(btn)}buzz(70);toast(to?"시간 초과 · 오답노트에 저장":"오답 · 오답노트에 저장",true)}
   race.ans++;
+  const dot=$("stepdots").children[race.log.length-1];if(dot){dot.className=ok?"ok":"no"}
   $("rCount").textContent=`${race.right} / ${N} 정답`;pushPresence();
   setTimeout(()=>{if(race!==R)return;if(race.ans>=N)finish();else showQ()},ok?380:950);
 }
@@ -980,7 +1027,7 @@ function board(part){
 }
 function renderRank(){
   if(view!=="rank")return;
-  $("rankTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===rankTab));
+  $("rankTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===rankTab));$("rankTabs").style.setProperty("--x",rankTab);
   if(dbState==="loading"){$("lb").innerHTML='<div class="empty">랭킹을 불러오는 중…</div>';return}
   if(dbState==="off"){$("lb").innerHTML='<div class="empty">랭킹에 연결할 수 없어요.<br>Claude에 로그인한 상태로 열어야 랭킹이 보여요.</div>';$("meCard").hidden=true;return}
   const L=board(rankTab),mi=L.findIndex(x=>x.id===uid);
@@ -1091,14 +1138,14 @@ function noteItems(){const w=wrongList();if(noteTab===1){const set=new Set(w.map
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9.2-8.6C1.3 8.6 3 5 6.4 5c2 0 3.6 1.2 4.6 2.8C12 6.2 13.6 5 15.6 5 19 5 20.7 8.6 19.2 11.4 17 15.5 12 20 12 20z"/></svg>';
 function renderNote(){
   if(view!=="note")return;
-  $("noteTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===noteTab));
+  $("noteTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===noteTab));$("noteTabs").style.setProperty("--x",noteTab);
   const L=noteItems();
-  $("noteSub").textContent=noteTab===0?`${L.length}문제 · 옆으로 넘겨 복습, 두 번 탭하면 ♥ 저장`:`♥ 저장한 문제 ${L.length}개`;
-  if(!L.length){$("cards").innerHTML=`<div class="nc"><div class="empty">${noteTab===0?"아직 틀린 문제가 없어요.<br>레이스에서 틀린 문제는 여기에 자동으로 모여요.":"카드를 두 번 탭하면 여기에 저장돼요."}</div></div>`;$("nnav").hidden=true;$("noteRetry").hidden=true;return}
+  $("noteSub").textContent=noteTab===0?`${L.length}문제 · 옆으로 넘겨 복습, 두 번 탭하면 ♥ 저장`:`♥ 찜한 문제 ${L.length}개`;
+  if(!L.length){$("cards").innerHTML=`<div class="nc"><div class="empty">${noteTab===0?"아직 틀린 문제가 없어요.<br>레이스에서 틀린 문제는 여기에 자동으로 모여요.":"문제 풀 때 북마크를 누르거나, 카드를 두 번 탭하면 여기에 모여요."}</div></div>`;$("nnav").hidden=true;$("noteRetry").hidden=true;return}
   $("cards").innerHTML=L.map((w,i)=>{const {q,part}=QIDX.get(w.k);const opts=shuf(q[1].map((t,j)=>({t,j})),rng([...w.k].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)));
     const qq=esc(q[0]).replace("-------",'<span class="blank">______</span>');
     return `<div class="nc" data-k="${esc(w.k)}" data-i="${i}"><div class="top"><span>${PART[part].n} · ${i+1}${q[5]!=null?" · 난이도 "+DIFF[q[5]].n:""}</span><button class="heart${isFav(w.k)?" on":""}" aria-label="저장">${HEART}</button></div>${q[3]?`<div class="pp en">${esc(q[3])}</div>`:""}<p class="qq en">${qq}</p><div class="nops en">${opts.map((o,k)=>`<div class="nop" data-ok="${o.j===0?1:0}"><i>${"ABCD"[k]}</i>${esc(o.t)}</div>`).join("")}</div><p class="hn">힌트 · ${esc(q[4]||"")}</p><div class="rvb"><button class="rv" data-r="ans">정답 보기</button><button class="rv" data-r="exp">해설 보기</button></div><p class="ex exb" hidden>${esc(q[2])}</p>${noteTab===0?'<button class="done">외웠어요 · 목록에서 빼기</button>':""}</div>`}).join("");
-  $("nnav").hidden=false;noteIdx=Math.min(noteIdx,L.length-1);$("nCount").textContent=`${noteIdx+1} / ${L.length}`;
+  $("nnav").hidden=false;noteIdx=Math.min(noteIdx,L.length-1);pdots(noteIdx,L.length);
   requestAnimationFrame(()=>{const c=$("cards").children[noteIdx];if(c)$("cards").scrollTo({left:c.offsetLeft-$("cards").offsetLeft,behavior:"instant"})});
   const w5=wrongList().filter(w=>w.part===0).length,w7=wrongList().filter(w=>w.part===1).length;
   $("noteRetry").hidden=!(w5||w7);$("noteRetry").textContent=w5>=w7?`Part 5 오답 다시 풀기 (${w5})`:`Part 7 오답 다시 풀기 (${w7})`;$("noteRetry").dataset.p=w5>=w7?0:1;
@@ -1114,20 +1161,29 @@ function updateHome(){
   const s=streakNow(),today=dayStr(new Date());const el=$("streak");
   if(s.n>0){el.hidden=false;el.innerHTML=`🔥 <b>${s.n}일 연속</b>${s.last!==today?" · 오늘 한 판 하면 이어져요":""}`}else el.hidden=true;
   const n=wrongList().length;$("noteBadge").textContent=n;$("noteBadge").hidden=!n;
-  $("coach").hidden=!!st.seen;
+  $("coach").hidden=!!st.seen;$("goSolo").classList.toggle("pulse",!st.seen);
 }
+
+/* ---------- ref UI v2 helpers ---------- */
+function pdots(i,n){const m=Math.min(n,7),st0=Math.max(0,Math.min(i-3,n-m));$("nCount").innerHTML=Array.from({length:m},(_,k)=>`<i class="${st0+k===i?"on":""}"></i>`).join("");$("nCount").setAttribute("aria-label",`${i+1} / ${n}`)}
+let snackT=0,snackFn=null;
+function snack(msg,label,fn){$("snackTxt").textContent=msg;$("snackBtn").textContent=label;snackFn=fn;$("snack").classList.add("on");clearTimeout(snackT);snackT=setTimeout(()=>{$("snack").classList.remove("on");snackFn=null},4000)}
+$("snackBtn").onclick=()=>{const f=snackFn;snackFn=null;$("snack").classList.remove("on");if(f)f()};
+let bmkT=0;
+$("bmk").onclick=()=>{if(!race||!race.cur)return;const on=toggleFav(race.cur.q);$("bmk").classList.toggle("on",on);const p=$("bmkPill");p.textContent=on?"찜했어요":"찜 취소";p.classList.add("on");clearTimeout(bmkT);bmkT=setTimeout(()=>p.classList.remove("on"),1300)};
+function typeHero(){const el=$("heroSub"),txt="넌 할 수 있어!";if(RM()){el.textContent=txt;return}el.textContent="";el.classList.remove("done");el.classList.add("tw");let i=0;const iv=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(iv);el.classList.add("done")}},90)}
 
 /* ---------- events ---------- */
 $("goRank").onclick=()=>{$("rankNick").value=st.nick;go("rank");renderRank()};
 $("rankTabs").onclick=e=>{const b=e.target.closest("button");if(b){rankTab=+b.dataset.i;renderRank()}};
 $("rankNickSave").onclick=()=>{const v=$("rankNick").value.trim();if(v)setNick(v)};
 $("sheetOk").onclick=closeSheet;$("sheetBg").onclick=closeSheet;
-const seen=()=>{if(!st.seen){st.seen=1;save();$("coach").hidden=true}};
+const seen=()=>{if(!st.seen){st.seen=1;save();$("coach").hidden=true;$("goSolo").classList.remove("pulse")}};
 $("goNote").onclick=()=>{seen();noteTab=0;noteIdx=0;go("note");renderNote()};
 $("noteTabs").onclick=e=>{const b=e.target.closest("button");if(b){noteTab=+b.dataset.i;noteIdx=0;renderNote()}};
 $("noteRetry").onclick=()=>noteRetry(+$("noteRetry").dataset.p);
-$("cards").addEventListener("scroll",()=>{const c=$("cards"),w=c.clientWidth+12;const i=Math.round(c.scrollLeft/w);if(i!==noteIdx){noteIdx=i;const L=noteItems();if(L.length)$("nCount").textContent=`${i+1} / ${L.length}`}},{passive:true});
-const goCard=d=>{const c=$("cards"),L=noteItems();noteIdx=Math.max(0,Math.min(L.length-1,noteIdx+d));const el=c.children[noteIdx];if(el)c.scrollTo({left:el.offsetLeft-c.offsetLeft,behavior:RM()?"auto":"smooth"});$("nCount").textContent=`${noteIdx+1} / ${L.length}`};
+$("cards").addEventListener("scroll",()=>{const c=$("cards"),w=c.clientWidth+12;const i=Math.round(c.scrollLeft/w);if(i!==noteIdx){noteIdx=i;const L=noteItems();if(L.length)pdots(i,L.length)}},{passive:true});
+const goCard=d=>{const c=$("cards"),L=noteItems();noteIdx=Math.max(0,Math.min(L.length-1,noteIdx+d));const el=c.children[noteIdx];if(el)c.scrollTo({left:el.offsetLeft-c.offsetLeft,behavior:RM()?"auto":"smooth"});pdots(noteIdx,L.length)};
 $("nPrev").onclick=()=>goCard(-1);$("nNext").onclick=()=>goCard(1);
 let lastTap=0,lastK="";
 function favFx(card,k){const on=toggleFav(k);const h=card.querySelector(".heart");if(h)h.classList.toggle("on",on);if(on&&!RM()){card.insertAdjacentHTML("beforeend",'<svg class="burst" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9.2-8.6C1.3 8.6 3 5 6.4 5c2 0 3.6 1.2 4.6 2.8C12 6.2 13.6 5 15.6 5 19 5 20.7 8.6 19.2 11.4 17 15.5 12 20 12 20z"/></svg>');setTimeout(()=>card.querySelector(".burst")?.remove(),750)}toast(on?"♥ 저장했어요":"저장을 취소했어요");if(noteTab===1&&!on)renderNote()}
@@ -1137,7 +1193,8 @@ $("cards").addEventListener("click",e=>{const card=e.target.closest(".nc[data-k]
     if(rv.dataset.r==="ans"){card.querySelectorAll('.nop[data-ok="1"]').forEach(n=>n.classList.add("on"));const bl=card.querySelector(".blank");if(bl){bl.textContent=q[1][0];bl.classList.add("on")}rv.textContent="정답 확인 ✓"}
     else{const ex=card.querySelector(".exb");ex.hidden=false;ex.classList.add("vin");rv.textContent="해설 확인 ✓"}
     rv.disabled=true;return}
-  if(e.target.closest(".done")){removeWrong(k);toast("목록에서 뺐어요");renderNote();updateHome();return}
+  if(e.target.closest(".done")){const all=st.wrong||[],pos=all.findIndex(w=>w.k===k),item=all[pos];removeWrong(k);renderNote();updateHome();
+    snack("목록에서 뺐어요","되돌리기",()=>{if(item&&!(st.wrong||[]).some(w=>w.k===k)){st.wrong.splice(Math.max(0,pos),0,item);save();noteIdx=Math.max(0,pos);renderNote();updateHome()}});return}
   const t=Date.now();if(t-lastTap<320&&lastK===k){lastTap=0;favFx(card,k)}else{lastTap=t;lastK=k}});
 document.addEventListener("keydown",e=>{if(view==="note"&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))goCard(e.key==="ArrowLeft"?-1:1)});
 $("goSolo").onclick=()=>{seen();soloSetup();go("solo")};
@@ -1156,13 +1213,13 @@ $("fbSend").onclick=sendFb;
 $("ver").onclick=()=>{vTaps++;clearTimeout(vTimer);vTimer=setTimeout(()=>vTaps=0,2500);if(vTaps>=5){vTaps=0;$("pw").value="";$("pwErr").textContent="";go("lock")}};
 $("pwGo").onclick=async()=>{$("pwGo").disabled=true;const ok=await checkPw($("pw").value);$("pwGo").disabled=false;$("pw").value="";if(ok)openAdmin();else{$("pwErr").textContent="비밀번호가 맞지 않아요";shake($("pw"),1)}};
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("pwGo").click()};
-function chalSetup(){$("cNick").value=st.nick;$("chalErr").textContent="";seg($("cPart"),PART,st.part,i=>{st.part=i;save();chalSetup()})}
+function chalSetup(){$("cNick").value=st.nick;$("chalErr").textContent="";segP($("cPart"),st.part,i=>{st.part=i;save();chalSetup()})}
 const roomReady=()=>room?Promise.resolve(room):Promise.race([roomP,new Promise(r=>setTimeout(()=>r(null),5000))]);
 $("goChal").onclick=()=>{seen();chalSetup();go("chal")};
 $("cNick").oninput=e=>{st.nick=e.target.value.slice(0,10);save()};
 $("roomMake").onclick=async()=>{
   if(!st.nick.trim()){$("chalErr").textContent="닉네임을 먼저 적어 주세요";shake($("cNick"),1);$("cNick").focus();return}
-  $("roomMake").disabled=true;$("roomMake").textContent="방 만드는 중…";
+  $("roomMake").disabled=true;$("roomMake").innerHTML='<span class="spin"></span>방 만드는 중';
   const r=await roomReady();$("roomMake").disabled=false;$("roomMake").textContent="방 만들기";
   if(r){room=r;enterLobby(String(1000+Math.floor(Math.random()*9000)));return}
   $("chalErr").textContent="지금은 실시간 방을 열 수 없어 내가 먼저 달려요. 끝나면 대결 코드가 나와요!";
@@ -1189,7 +1246,7 @@ $("back").onclick=()=>{
   race=null;cancelAnimationFrame(raf);go("home");
 };
 document.addEventListener("keydown",e=>{if(view==="race"&&"1234".includes(e.key)&&e.key.length===1){const b=$("ops").querySelectorAll("button")[+e.key-1];if(b)answer(b)}});
-go("home");
+go("home");typeHero();
 }
 </script>
 </body>
