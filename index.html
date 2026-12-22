@@ -135,6 +135,20 @@ textarea.inp{min-height:160px;padding:14px 16px;font-size:16px;font-weight:500;l
 </style>
 <section id="v-chal" class="setup" hidden>
   <h2>친구랑 대결</h2>
+  <style>
+  .howto{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:20px;font-size:15px;line-height:1.6}
+  .howto b{display:block;font-size:15px;font-weight:800;margin-bottom:4px}
+  .howto ol{margin:0 0 12px;padding:0;list-style:none}
+  .howto li{display:flex;gap:8px}
+  .howto li span{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:800;display:grid;place-items:center}
+  .howto p{margin:0;color:var(--sub)}
+  </style>
+  <div class="howto">
+    <b>이렇게 붙어요</b>
+    <ol><li><span>1</span>방 만들기 → 내가 먼저 10문제 풀기</li><li><span>2</span>결과에 나온 코드를 친구에게 보내기</li><li><span>3</span>친구는 코드로 입장해서 같은 문제로 도전!</li></ol>
+    <b>승부는?</b>
+    <p>더 많이 맞힌 사람이 이겨요.<br>맞힌 개수가 같으면 더 빨리 푼 사람이 이겨요.</p>
+  </div>
   <div class="field"><label for="cNick">닉네임</label><input class="inp" id="cNick" maxlength="10" placeholder="예: 토익정복" autocomplete="off"></div>
   <div class="field"><p>파트</p><div class="segc" id="cPart"></div></div>
   <button class="cta" id="roomMake">방 만들기</button>
