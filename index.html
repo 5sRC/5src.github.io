@@ -37,6 +37,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .en{font-family:Inter,"Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.005em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://rcrace.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="app">
@@ -794,7 +795,9 @@ function setLane(i,p,label,fin){
   const w=Math.min(p,1)*100;f.style.width=w+"%";k.style.left=`calc(11px + ${Math.min(p,1)} * (100% - 22px))`;
   $("rk"+i).textContent=label||"";$("ln"+i).classList.toggle("fin",!!fin);
 }
+function track(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
 function startRace(){
+  track(`race-start/${race.kind||(race.multi?"multi":"solo")}/p${race.part?7:5}/d${race.diff??1}`);
   go("race");laneHTML();race.racers.forEach((_,i)=>setLane(i,0));
   $("qPart").textContent=PART[race.part].n;$("qNo").textContent="";$("qText").textContent="";$("qPsg").textContent="";$("ops").innerHTML="";
   $("rTime").textContent="0.0";$("rCount").textContent=`0 / ${N} 정답`;
@@ -855,6 +858,7 @@ function tick(){
   raf=requestAnimationFrame(tick);
 }
 function finish(){
+  track(`race-finish/${race.kind||"solo"}`);
   race.running=false;race.done=true;race.fin=(performance.now()-race.t0)/1000;
   const pace=race.fin/N,cheat=race.right<6;race.first=race.right;
   if(race.right>=8&&race.kind!=="note"&&(!st.best[race.part]||pace<st.best[race.part])){st.best[race.part]=+pace.toFixed(2);race.pb=true}
@@ -907,6 +911,7 @@ function parseCode(t){const d=String(t).replace(/\D/g,"");let m=d.match(/^([57])
 function makeCode(){return `${race.part?7:5}${race.diff??1}${race.lv??1}-${String(race.seed).padStart(4,"0")}-${String(Math.min(999,Math.round(race.fin))).padStart(3,"0")}-${String(race.right).padStart(2,"0")}`}
 function chalWin(){const c=race.chal;if(c.score!=null&&race.right!==c.score)return race.right>c.score;return race.fin<=c.secs}
 function challenge(c){
+  track("chal-join");
   mode="solo";
   race=newRace({part:c.part,seed:c.seed,diff:c.diff,multi:false,racers:[{me:1,name:st.nick.trim()||"나",c:"#3182f6"},{bot:1,name:"도전자 기록",c:"#f59e0b",p:0,sec:Math.max(c.secs,1)/N,f:1,w:0}]});
   race.goal=LV[c.lv??1].s*PART[c.part].m;race.seed=c.seed;race.lv=c.lv;race.kind="chal";race.chal=c;startRace();
@@ -918,7 +923,7 @@ function renderChalBox(){
   const code=makeCode();box.hidden=false;
   const head=race.kind==="chal"?(chalWin()?"이겼어요! 이제 내가 코드를 보낼 차례":"졌지만 내 기록으로 다시 코드를 보낼 수 있어요"):"친구에게 대결 코드를 보내 보세요";
   box.innerHTML=`<p style="font-weight:700">${head}</p><p class="code">${code}</p><p class="sub" style="font-size:14px">친구는 ‘친구랑 대결’에서 이 코드로 입장하면 내 기록과 같은 문제로 붙어요</p><button class="cta" id="chalCopy">대결 코드 복사하기</button>`;
-  $("chalCopy").onclick=()=>{
+  $("chalCopy").onclick=()=>{track("code-copy");
     const nk=st.nick.trim(),who=nk?nk+"님이":"내가";
     const txt=`[RC 레이스] ${who} ${PART[race.part].n} 난이도 ${DIFF[race.diff??1].n} · ${LV[race.lv??1].n} 10문제 중 ${race.right}개를 ${mmss(race.fin)}에 맞혔어요. 이길 수 있어? 🏁\n도전 코드: ${code}\n(인스타 프로필 링크 → ‘친구랑 대결’ → 코드로 입장)`;
     const done=()=>{$("chalCopy").textContent="복사됐어요! 카톡에 붙여넣기 하세요";toast("대결 코드가 복사됐어요\n카톡에 붙여넣기 하세요")};
@@ -1193,7 +1198,7 @@ $("rankTabs").onclick=e=>{const b=e.target.closest("button");if(b){rankTab=+b.da
 $("rankNickSave").onclick=()=>{const v=$("rankNick").value.trim();if(v)setNick(v)};
 $("sheetOk").onclick=closeSheet;$("sheetBg").onclick=closeSheet;
 const seen=()=>{if(!st.seen){st.seen=1;save();$("coach").hidden=true;$("goSolo").classList.remove("pulse")}};
-$("goNote").onclick=()=>{seen();noteTab=0;noteIdx=0;go("note");renderNote()};
+$("goNote").onclick=()=>{track("note-open");seen();noteTab=0;noteIdx=0;go("note");renderNote()};
 $("noteTabs").onclick=e=>{const b=e.target.closest("button");if(b){noteTab=+b.dataset.i;noteIdx=0;renderNote()}};
 $("noteRetry").onclick=()=>noteRetry(+$("noteRetry").dataset.p);
 $("cards").addEventListener("scroll",()=>{const c=$("cards"),w=c.clientWidth+12;const i=Math.round(c.scrollLeft/w);if(i!==noteIdx){noteIdx=i;const L=noteItems();if(L.length)pdots(i,L.length)}},{passive:true});
@@ -1221,7 +1226,7 @@ $("multiGo").onclick=()=>{if($("mCode").hidden)enterLobby("");else enterLobby(St
 $("codeJoin").onclick=()=>{const c=$("codeIn").value.trim();if(/^\d{4}$/.test(c))enterLobby(c)};
 $("codeIn").oninput=multiCheck;
 $("mTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.i==="1";$("mTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("mCode").hidden=!c;$("mMatch").hidden=c;multiCheck()};
-$("goFb").onclick=()=>{fbSetup();go("fb")};
+$("goFb").onclick=()=>{track("feedback-open");fbSetup();go("fb")};
 $("fbCats").onclick=e=>{const b=e.target.closest("button");if(b){fbCat=+b.dataset.i;fbSetup()}};
 $("fbSend").onclick=sendFb;
 $("ver").onclick=()=>{vTaps++;clearTimeout(vTimer);vTimer=setTimeout(()=>vTaps=0,2500);if(vTaps>=5){vTaps=0;$("pw").value="";$("pwErr").textContent="";go("lock")}};
@@ -1231,7 +1236,7 @@ function chalSetup(){$("cNick").value=st.nick;$("chalErr").textContent="";segP($
 const roomReady=()=>room?Promise.resolve(room):Promise.race([roomP,new Promise(r=>setTimeout(()=>r(null),5000))]);
 $("goChal").onclick=()=>{seen();chalSetup();go("chal")};
 $("cNick").oninput=e=>{st.nick=e.target.value.slice(0,10);save()};
-$("roomMake").onclick=async()=>{
+$("roomMake").onclick=async()=>{track("room-make");
   if(!st.nick.trim()){$("chalErr").textContent="닉네임을 먼저 적어 주세요";shake($("cNick"),1);$("cNick").focus();return}
   $("roomMake").disabled=true;$("roomMake").innerHTML='<span class="spin"></span>방 만드는 중';
   const r=await roomReady();$("roomMake").disabled=false;$("roomMake").textContent="방 만들기";
@@ -1248,7 +1253,7 @@ $("chalGo").onclick=()=>{
 };
 $("ver").textContent=VERSION;
 $("lobStart").onclick=hostStart;
-$("lobCopy").onclick=()=>{const t=`[RC 레이스] 같이 한 판 붙자! 🏁\n방 코드: ${code}\n(인스타 프로필 링크 → ‘친구랑 대결’ → 코드로 입장)`;try{navigator.clipboard.writeText(t).then(()=>{$("lobCopy").textContent="복사됐어요! 카톡에 붙여넣기 하세요";toast("초대 문구가 복사됐어요")},()=>{})}catch(e){}};
+$("lobCopy").onclick=()=>{track("invite-copy");const t=`[RC 레이스] 같이 한 판 붙자! 🏁\n방 코드: ${code}\n(인스타 프로필 링크 → ‘친구랑 대결’ → 코드로 입장)`;try{navigator.clipboard.writeText(t).then(()=>{$("lobCopy").textContent="복사됐어요! 카톡에 붙여넣기 하세요";toast("초대 문구가 복사됐어요")},()=>{})}catch(e){}};
 $("lobBots").onclick=()=>{if(code){leaveLobby();code="";st.lv=1;solo()}else botsForBand()};
 $("hintBtn").onclick=showHint;
 $("ops").onclick=e=>{const b=e.target.closest("button");if(b)answer(b)};
