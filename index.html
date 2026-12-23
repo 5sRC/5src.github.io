@@ -1227,7 +1227,7 @@ $("codeJoin").onclick=()=>{const c=$("codeIn").value.trim();if(/^\d{4}$/.test(c)
 $("codeIn").oninput=multiCheck;
 $("mTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.i==="1";$("mTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("mCode").hidden=!c;$("mMatch").hidden=c;multiCheck()};
 const FB_URL="https://forms.gle/EHLn1HBqCCzj1iQt9";
-$("goFb").onclick=()=>{track("feedback-open");const w=window.open(FB_URL,"_blank","noopener");if(!w)location.href=FB_URL};
+$("goFb").onclick=()=>{track("feedback-open");const w=window.open(FB_URL,"_blank");if(w){try{w.opener=null}catch(e){}}else location.href=FB_URL};
 $("fbCats").onclick=e=>{const b=e.target.closest("button");if(b){fbCat=+b.dataset.i;fbSetup()}};
 $("fbSend").onclick=sendFb;
 $("ver").onclick=()=>{vTaps++;clearTimeout(vTimer);vTimer=setTimeout(()=>vTaps=0,2500);if(vTaps>=5){vTaps=0;$("pw").value="";$("pwErr").textContent="";go("lock")}};
